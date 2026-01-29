@@ -1,0 +1,1 @@
+# Anki Virtual\n\nSistema de flashcards virtuais para auxílio no aprendizado e memorização.\n\n## Funcionalidades\n- Criação de baralhos personalizados.\n- Revisão espaçada.\n- Importação/Exportação de dados.\n\n## Estrutura\n- `src/`: Código fonte da aplicação.\n- `tests/`: Testes automatizados.
