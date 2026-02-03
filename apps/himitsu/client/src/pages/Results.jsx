@@ -92,7 +92,7 @@ const Results = () => {
     const fetchResults = async () => {
         try {
             setLoading(true);
-            const data = await resultService.getResults(filters);
+            const data = await resultService.getAllResults(filters);
             setResults(data.results || []);
         } catch (error) {
             console.error('Erro ao buscar resultados:', error);

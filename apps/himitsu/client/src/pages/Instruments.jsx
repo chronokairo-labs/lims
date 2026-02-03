@@ -70,7 +70,7 @@ const Instruments = () => {
     const fetchInstruments = async () => {
         try {
             setLoading(true);
-            const data = await instrumentService.getInstruments(filters);
+            const data = await instrumentService.getAllInstruments(filters);
             setInstruments(data.instruments || []);
         } catch (error) {
             console.error('Erro ao buscar instrumentos:', error);
