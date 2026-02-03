@@ -51,6 +51,39 @@ export const authService = {
   }
 };
 
+// Serviços de amostras
+export const sampleService = {
+  async createSample(sampleData) {
+    const response = await api.post('/samples', sampleData);
+    return response.data;
+  },
+
+  async getSamples(filters = {}) {
+    const response = await api.get('/samples', { params: filters });
+    return response.data;
+  },
+
+  async getSampleById(id) {
+    const response = await api.get(`/samples/${id}`);
+    return response.data;
+  },
+
+  async updateSample(id, data) {
+    const response = await api.put(`/samples/${id}`, data);
+    return response.data;
+  },
+
+  async deleteSample(id) {
+    const response = await api.delete(`/samples/${id}`);
+    return response.data;
+  },
+
+  async getSampleStatistics() {
+    const response = await api.get('/samples/statistics');
+    return response.data;
+  }
+};
+
 // Serviços de análises
 export const analysisService = {
   async createAnalysis(analysisData) {
