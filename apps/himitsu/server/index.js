@@ -6,6 +6,7 @@ const connectDB = require('./src/config/database');
 
 const authRoutes = require('./src/routes/auth');
 const analysisRoutes = require('./src/routes/analysis');
+const userRoutes = require('./src/routes/users');
 
 // Conectar ao banco de dados
 connectDB();
@@ -28,6 +29,7 @@ app.use((req, res, next) => {
 // Rotas da API
 app.use('/api/auth', authRoutes);
 app.use('/api/analysis', analysisRoutes);
+app.use('/api/users', userRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
