@@ -102,6 +102,14 @@ const Login = () => {
             </button>
           </div>
 
+          <div className="text-center">
+            <Link
+              to="/register"
+              className="text-sm text-primary-600 hover:text-primary-500"
+            >
+              Não tem uma conta? Registre-se aqui
+            </Link>
+          </div>
         </form>
       </div>
     </div>
