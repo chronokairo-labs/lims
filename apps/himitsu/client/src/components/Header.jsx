@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { LogOut, BarChart3, Flask, User, Settings } from 'lucide-react';
+import { LogOut, BarChart3, FlaskConical, User, Settings } from 'lucide-react';
 
 const Header = () => {
   const { user, logout, isAuthenticated } = useAuth();
@@ -35,13 +35,12 @@ const Header = () => {
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-primary-100 text-primary-700'
-                        : 'text-gray-600 hover:text-primary-600 hover:bg-gray-100'
-                    }`}
+                    className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive
+                      ? 'bg-primary-100 text-primary-700'
+                      : 'text-gray-600 hover:text-primary-600 hover:bg-gray-100'
+                      }`}
                   >
-                    <Icon size={16} /}>
+                    <Icon size={16} />
                     <span>{item.name}</span>
                   </Link>
                 );
@@ -51,7 +50,7 @@ const Header = () => {
 
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2 text-sm text-gray-600">
-              <User size={16} /}>
+              <User size={16} />
               <span>{user?.name} ({user?.role})</span>
             </div>
 
@@ -59,7 +58,7 @@ const Header = () => {
               onClick={logout}
               className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-600 hover:text-red-600 transition-colors"
             >
-              <LogOut size={16} /}>
+              <LogOut size={16} />
               <span>Sair</span>
             </button>
           </div>

@@ -4,11 +4,15 @@
   "description": "Backend para o sistema farmacêutico",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon index.js",
+    "dev": "npx nodemon index.js",
     "start": "node index.js",
     "test": "jest"
   },
-  "keywords": ["express", "api", "pharmaceutical"],
+  "keywords": [
+    "express",
+    "api",
+    "pharmaceutical"
+  ],
   "author": "Luan Nery",
   "license": "MIT",
   "dependencies": {

@@ -9,16 +9,16 @@ const Layout = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <LoadingSpinner size="large" /}>
+        <LoadingSpinner size="large" />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header /}>
+      <Header />
       <main className="container mx-auto px-4 py-8">
-        <Outlet /}>
+        <Outlet />
       </main>
     </div>
   );

@@ -13,7 +13,7 @@ const StatCard = ({ title, value, icon: Icon, color }) => (
   <div className="bg-white p-6 rounded-lg shadow-sm border">
     <div className="flex items-center">
       <div className={`p-3 rounded-full ${color}`}>
-        <Icon className="h-6 w-6 text-white" /}>
+        <Icon className="h-6 w-6 text-white" />
       </div>
       <div className="ml-4">
         <p className="text-sm font-medium text-gray-600">{title}</p>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { toast } from 'react-toastify';
-import { Flask, User, Lock } from 'lucide-react';
+import { FlaskConical, User, Lock } from 'lucide-react';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -41,7 +41,7 @@ const Login = () => {
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
           <div className="mx-auto h-12 w-12 bg-primary-500 rounded-full flex items-center justify-center">
-            <Flask className="h-8 w-8 text-white" /}>
+            <FlaskConical className="h-8 w-8 text-white" />
           </div>
           <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
             Himitsu Pharma System
@@ -57,7 +57,7 @@ const Login = () => {
               <label htmlFor="email" className="sr-only">Email</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <User className="h-5 w-5 text-gray-400" /}>
+                  <User className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
                   id="email"
@@ -76,7 +76,7 @@ const Login = () => {
               <label htmlFor="password" className="sr-only">Senha</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-gray-400" /}>
+                  <Lock className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
                   id="password"
