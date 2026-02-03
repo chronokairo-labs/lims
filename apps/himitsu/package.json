@@ -1,0 +1,19 @@
+{
+  "name": "himitsu-pharma-system",
+  "version": "1.0.0",
+  "description": "Sistema Inteligente para Monitoramento da Qualidade de Insumos e Produtos Farmacêuticos",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "keywords": ["pharmaceutical", "quality", "monitoring", "react", "nodejs"],
+  "author": "Luan Nery",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

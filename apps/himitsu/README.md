@@ -1,11 +1,18 @@
 #   
-## Sistema Inteligente para Monitoramento da Qualidade de Insumos e Produtos Farmacêuticos
+# Sistema Inteligente para Monitoramento da Qualidade de Insumos e Produtos Farmacêuticos
 
-**Curso:** Ciência da Computação  
-**Aluno:** Luan Nery  
-**Instituição:** _______________________ CIESA 
-**Período:** _______________________  3
-**Orientador:** _______________________  Janaina de Souza
+**Curso:** Ciência da Computação
+**Aluno:** Luan Nery
+**Instituição:** CIESA
+**Período:** 3
+**Orientador:** Janaina de Souza
+
+## Status do Projeto
+
+✅ **Backend Node.js** - Implementado
+✅ **Frontend React** - Implementado
+❌ **Integração com base de dados** - Pendente
+❌ **Módulos de análise avançada** - Pendente
 
 ---
 
@@ -121,10 +128,11 @@ O desenvolvimento do projeto será dividido em etapas:
 
 ### 6.3 Desenvolvimento
 
-- Backend em Python (Flask/FastAPI);
-- Banco de dados PostgreSQL;
-- Frontend em React ou Dash;
-- Módulos de análise em Python.
+- Backend em Node.js/Express;
+- Banco de dados MongoDB;
+- Frontend em React + Vite;
+- Módulos de análise integrados à API;
+- Interface responsiva com Tailwind CSS.
 
 ### 6.4 Testes
 
@@ -144,12 +152,13 @@ O desenvolvimento do projeto será dividido em etapas:
 
 | Categoria | Tecnologia |
 |-----------|------------|
-| Linguagem | Python |
-| Backend | Flask / FastAPI |
-| Frontend | React / Plotly Dash |
-| Banco | PostgreSQL |
-| Análise | Pandas, Scikit-Learn |
-| Visualização | Plotly, Matplotlib |
+| Linguagem | JavaScript/Node.js |
+| Backend | Express.js |
+| Frontend | React + Vite |
+| Banco | MongoDB |
+| Autenticação | JWT |
+| UI/UX | Tailwind CSS |
+| Visualização | Chart.js (planejado) |
 
 ---
 
@@ -165,33 +174,46 @@ O desenvolvimento do projeto será dividido em etapas:
 
 ---
 
-## 9. Resultados Esperados
+## 9. Resultados Alcançados
 
-Espera-se obter:
+✅ **Sistema funcional** - Backend e frontend implementados
+✅ **Autenticação segura** - Sistema de login com JWT
+✅ **Gestão de análises** - CRUD completo para dados químicos
+✅ **Detecção de anomalias** - Algoritmo básico implementado
+✅ **Interface intuitiva** - Dashboard e listagem de análises
 
-- Um sistema funcional;
-- Centralização dos dados químicos;
-- Redução de falhas;
-- Melhoria na tomada de decisão;
-- Interface intuitiva;
-- Relatórios automatizados.
+## 10. Como Executar
+
+### Pré-requisitos
+- Node.js 16+
+- MongoDB
+- npm ou yarn
+
+### Instalação
+```bash
+# Instalar dependências de todos os módulos
+npm run install-all
+
+# Configurar variáveis de ambiente
+cp server/.env.example server/.env
+# Editar server/.env com suas configurações
+
+# Iniciar servidor de desenvolvimento
+npm run dev
+```
+
+O sistema estará disponível em:
+- Frontend: http://localhost:3000
+- Backend: http://localhost:5000
 
 ---
 
-## 10. Conclusão
-
-O projeto busca integrar conhecimentos de Ciência da Computação e Química, contribuindo para a melhoria dos processos industriais farmacêuticos.
-
-A solução proposta demonstra como a tecnologia pode apoiar o controle de qualidade, aumentando a confiabilidade e a eficiência produtiva.
-
-Além disso, proporciona ao estudante experiência prática em desenvolvimento de sistemas aplicados ao setor industrial.
-
----
-
-## 11. Referências
+## 13. Referências
 
 - ANVISA. Boas Práticas de Fabricação.
 - SILVA, et al. Controle de Qualidade Farmacêutico.
 - PRESSMAN, R. Engenharia de Software.
 - Documentações oficiais das tecnologias utilizadas.
+- [Claude Code Documentation](https://code.claude.com/docs)
+- [Ollama Integration Guide](https://docs.ollama.com/integrations/claude-code)
 
