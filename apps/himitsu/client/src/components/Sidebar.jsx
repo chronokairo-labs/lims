@@ -29,7 +29,7 @@ const Sidebar = () => {
     ];
 
     return (
-        <div className="bg-white shadow-sm border-r border-gray-200 w-64 min-h-screen">
+        <div className="fixed top-0 left-0 bg-white shadow-sm border-r border-gray-200 w-64 h-screen overflow-y-auto z-10">
             <div className="p-6">
                 <h2 className="text-lg font-semibold text-gray-900">Himitsu LIMS</h2>
                 <p className="text-sm text-gray-600 mt-1">Sistema de Gestão Laboratorial</p>
@@ -46,8 +46,8 @@ const Sidebar = () => {
                                 <Link
                                     to={item.href}
                                     className={`group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${isActive
-                                            ? 'bg-primary-100 text-primary-700 border-r-2 border-primary-700'
-                                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                                        ? 'bg-primary-100 text-primary-700 border-r-2 border-primary-700'
+                                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                                         }`}
                                     title={item.description}
                                 >
