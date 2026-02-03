@@ -55,6 +55,7 @@ function App() {
         <Route index element={<Dashboard />} />
         <Route path="analysis" element={<AnalysisList />} />
       </Route>
+      <Route path="*" element={<Navigate to="/login" />} />
     </Routes>
   )
 }
