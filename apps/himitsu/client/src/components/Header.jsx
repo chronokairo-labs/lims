@@ -8,7 +8,7 @@ const Header = () => {
 
   const navigation = [
     { name: 'Dashboard', href: '/', icon: BarChart3 },
-    { name: 'Análises', href: '/analysis', icon: Flask },
+    { name: 'Análises', href: '/analysis', icon: FlaskConical },
   ];
 
   if (!isAuthenticated) {
