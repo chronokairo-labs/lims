@@ -1,51 +1,22 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { LogOut, BarChart3, FlaskConical, User, Settings } from 'lucide-react';
+import { LogOut, User } from 'lucide-react';
 
 const Header = () => {
   const { user, logout, isAuthenticated } = useAuth();
-  const location = useLocation();
-
-  const navigation = [
-    { name: 'Dashboard', href: '/', icon: BarChart3 },
-    { name: 'Análises', href: '/analysis', icon: FlaskConical },
-  ];
 
   if (!isAuthenticated) {
     return null;
   }
 
   return (
-    <header className="bg-white shadow-sm border-b">
-      <div className="container mx-auto px-4">
+    <header className="bg-white shadow-sm border-b border-gray-200">
+      <div className="px-6">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center space-x-8">
-            <Link
-              to="/"
-              className="text-xl font-bold text-primary-600"
-            >
-              Himitsu Pharma
-            </Link>
-
-            <nav className="hidden md:flex space-x-6">
-              {navigation.map((item) => {
-                const Icon = item.icon;
-                const isActive = location.pathname === item.href;
-                return (
-                  <Link
-                    key={item.name}
-                    to={item.href}
-                    className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive
-                      ? 'bg-primary-100 text-primary-700'
-                      : 'text-gray-600 hover:text-primary-600 hover:bg-gray-100'
-                      }`}
-                  >
-                    <Icon size={16} />
-                    <span>{item.name}</span>
-                  </Link>
-                );
-              })}
-            </nav>
+          <div className="flex items-center">
+            <h1 className="text-xl font-semibold text-gray-900">
+              Sistema de Gestão Laboratorial
+            </h1>
           </div>
 
           <div className="flex items-center space-x-4">
@@ -56,7 +27,7 @@ const Header = () => {
 
             <button
               onClick={logout}
-              className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-600 hover:text-red-600 transition-colors"
+              className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-600 hover:text-red-600 transition-colors rounded-md hover:bg-red-50"
             >
               <LogOut size={16} />
               <span>Sair</span>

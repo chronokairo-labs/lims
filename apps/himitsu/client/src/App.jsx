@@ -5,6 +5,15 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import AnalysisList from './pages/AnalysisList'
+import Samples from './pages/Samples'
+import WorkOrders from './pages/WorkOrders'
+import Instruments from './pages/Instruments'
+import Results from './pages/Results'
+import Quality from './pages/Quality'
+import Reports from './pages/Reports'
+import Audit from './pages/Audit'
+import Users from './pages/Users'
+import Settings from './pages/Settings'
 
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth()
@@ -63,6 +72,15 @@ function App() {
       >
         <Route index element={<Dashboard />} />
         <Route path="analysis" element={<AnalysisList />} />
+        <Route path="samples" element={<Samples />} />
+        <Route path="work-orders" element={<WorkOrders />} />
+        <Route path="instruments" element={<Instruments />} />
+        <Route path="results" element={<Results />} />
+        <Route path="quality" element={<Quality />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="audit" element={<Audit />} />
+        <Route path="users" element={<Users />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" />} />
     </Routes>
