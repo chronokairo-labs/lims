@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { analysisService } from '../services/api';
-import { GitBranch, Play, AlertTriangle, Info, AlertCircle } from 'lucide-react';
+import { GitBranch, AlertTriangle, Info, AlertCircle, TrendingDown } from 'lucide-react';
 
 const SvdPurity = () => {
   const [matrixInput, setMatrixInput] = useState('');
@@ -54,7 +54,7 @@ const SvdPurity = () => {
         setError(response.message || 'Erro ao executar SVD');
       }
     } catch (err) {
-      setError('Erro ao conectar com o servidor R. Verifique se está ativo.');
+      setError('Erro ao executar análise. Verifique os dados.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -62,13 +62,18 @@ const SvdPurity = () => {
   };
 
   const loadSampleData = () => {
-    // Matriz de exemplo: amostras x impurezas (%)
     setMatrixInput(`0.05, 0.12, 0.03, 0.08
 0.06, 0.11, 0.04, 0.07
 0.04, 0.13, 0.02, 0.09
 0.05, 0.10, 0.03, 0.08
 0.07, 0.14, 0.05, 0.06
 0.15, 0.25, 0.10, 0.18`);
+  };
+
+  const getImpuritySeverity = (contribution) => {
+    if (contribution >= 30) return 'bg-red-100 text-red-800 border-red-300';
+    if (contribution >= 15) return 'bg-yellow-100 text-yellow-800 border-yellow-300';
+    return 'bg-green-100 text-green-800 border-green-300';
   };
 
   return (
@@ -143,108 +148,117 @@ const SvdPurity = () => {
       {/* Results */}
       {result && (
         <div className="space-y-6">
+          {/* Summary */}
+          <div className="bg-purple-50 border border-purple-200 rounded-lg p-6">
+            <h3 className="font-semibold text-purple-900 mb-4">Resumo da Análise de Pureza</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p className="text-3xl font-bold text-gray-900">
+                  {result.purity_analysis?.n_samples || result.n_samples}
+                </p>
+                <p className="text-sm text-gray-600">Amostras</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-gray-900">
+                  {result.purity_analysis?.n_impurities || result.n_variables}
+                </p>
+                <p className="text-sm text-gray-600">Impurezas</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-purple-600">
+                  {result.important_components || '-'}
+                </p>
+                <p className="text-sm text-gray-600">Comp. Importantes</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-orange-600">
+                  {result.purity_analysis?.anomaly_samples?.length || 0}
+                </p>
+                <p className="text-sm text-gray-600">Anomalias</p>
+              </div>
+            </div>
+          </div>
+
           {/* Anomalous Samples Alert */}
-          {result.purity_analysis?.anomalous_samples && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-              <div className="flex items-center mb-4">
-                <AlertCircle className="w-6 h-6 text-red-600 mr-2" />
-                <h3 className="font-semibold text-red-900">
-                  Amostras Anômalas Detectadas
+          {result.purity_analysis?.anomaly_samples &&
+            result.purity_analysis.anomaly_samples.length > 0 && (
+              <div className="bg-red-50 border border-red-200 rounded-lg p-6">
+                <div className="flex items-center mb-4">
+                  <AlertCircle className="w-6 h-6 text-red-600 mr-2" />
+                  <h3 className="font-semibold text-red-900">
+                    Amostras Anômalas Detectadas
+                  </h3>
+                </div>
+                <p className="text-sm text-red-800 mb-2">
+                  As seguintes amostras apresentam perfil de impurezas fora do padrão:
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {result.purity_analysis.anomaly_samples.map((sample, idx) => {
+                    const sampleIndex = sample.sample_index !== undefined ? sample.sample_index : sample;
+                    return (
+                      <span
+                        key={idx}
+                        className="px-3 py-1 bg-red-100 text-red-800 rounded-full font-semibold"
+                      >
+                        Amostra {sampleIndex + 1}
+                        {sample.error !== undefined && (
+                          <span className="ml-1 text-xs">(erro: {sample.error.toFixed(3)})</span>
+                        )}
+                      </span>
+                    );
+                  })}
+                </div>
+                {result.purity_analysis.threshold !== undefined && (
+                  <p className="text-xs text-red-700 mt-2">
+                    Threshold de anomalia: {result.purity_analysis.threshold.toFixed(3)}
+                  </p>
+                )}
+              </div>
+            )}
+
+          {/* Impurity Ranking */}
+          {result.purity_analysis?.impurity_ranking && (
+            <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
+              <div className="p-4 border-b bg-gray-50">
+                <h3 className="font-semibold text-gray-900 flex items-center">
+                  <TrendingDown className="w-5 h-5 mr-2 text-orange-500" />
+                  Ranking de Impurezas por Impacto
                 </h3>
               </div>
-              <p className="text-sm text-red-800 mb-2">
-                As seguintes amostras apresentam perfil de impurezas fora do padrão:
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {result.purity_analysis.anomalous_samples.map((idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1 bg-red-100 text-red-800 rounded-full font-semibold"
-                  >
-                    Amostra {idx}
-                  </span>
-                ))}
+              <div className="p-4">
+                <div className="space-y-3">
+                  {result.purity_analysis.impurity_ranking.map((item, position) => {
+                    const contribution = item.contribution || 0;
+                    const varIndex = item.variable_index !== undefined ? item.variable_index : item;
+                    return (
+                      <div
+                        key={position}
+                        className={`flex items-center justify-between p-3 rounded-lg border ${getImpuritySeverity(contribution)}`}
+                      >
+                        <div className="flex items-center">
+                          <span className="w-8 h-8 flex items-center justify-center bg-white rounded-full text-sm font-bold mr-3">
+                            {position + 1}
+                          </span>
+                          <span className="font-medium">Impureza {varIndex + 1}</span>
+                        </div>
+                        <div className="flex items-center">
+                          <div className="w-32 bg-white/50 rounded-full h-2 mr-3">
+                            <div
+                              className="h-2 rounded-full bg-current"
+                              style={{ width: `${Math.min(contribution, 100)}%` }}
+                            />
+                          </div>
+                          <span className="font-bold">
+                            {contribution.toFixed(1)}%
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              <p className="text-xs text-red-700 mt-2">
-                Threshold de anomalia: {result.purity_analysis.anomaly_threshold}
-              </p>
             </div>
           )}
-
-          {/* Impurity Importance */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">
-                Importância das Impurezas (PC1)
-              </h3>
-            </div>
-            <div className="p-4">
-              <div className="space-y-3">
-                {result.purity_analysis?.impurity_ranking.map((rankIdx, position) => {
-                  const importance =
-                    result.purity_analysis.impurity_importance[rankIdx - 1];
-                  return (
-                    <div key={rankIdx} className="flex items-center">
-                      <span className="w-8 text-sm font-semibold text-gray-500">
-                        #{position + 1}
-                      </span>
-                      <span className="w-28 text-sm text-gray-600">
-                        Impureza {rankIdx}
-                      </span>
-                      <div className="flex-1 bg-gray-100 rounded-full h-4 mr-4">
-                        <div
-                          className="bg-pink-500 h-4 rounded-full"
-                          style={{ width: `${importance * 100}%` }}
-                        />
-                      </div>
-                      <span className="w-16 text-sm font-medium text-right">
-                        {(importance * 100).toFixed(1)}%
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Sample Distances */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">
-                Distância das Amostras ao Centróide
-              </h3>
-            </div>
-            <div className="p-4">
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                {result.purity_analysis?.sample_distances.map((dist, idx) => {
-                  const isAnomaly =
-                    result.purity_analysis.anomalous_samples?.includes(idx + 1);
-                  return (
-                    <div
-                      key={idx}
-                      className={`p-3 rounded-lg text-center ${
-                        isAnomaly
-                          ? 'bg-red-100 border border-red-300'
-                          : 'bg-gray-50'
-                      }`}
-                    >
-                      <p className="text-xs text-gray-600">Amostra {idx + 1}</p>
-                      <p
-                        className={`text-lg font-semibold ${
-                          isAnomaly ? 'text-red-600' : 'text-gray-900'
-                        }`}
-                      >
-                        {dist}
-                      </p>
-                      {isAnomaly && (
-                        <span className="text-xs text-red-600">⚠️ Anômala</span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
 
           {/* Variance Explained */}
           <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
@@ -253,7 +267,7 @@ const SvdPurity = () => {
             </div>
             <div className="p-4">
               <div className="space-y-3">
-                {result.variance_explained.map((variance, index) => (
+                {result.variance_explained?.map((variance, index) => (
                   <div key={index} className="flex items-center">
                     <span className="w-24 text-sm text-gray-600">
                       Comp. {index + 1}
@@ -268,13 +282,25 @@ const SvdPurity = () => {
                       {variance}%
                     </span>
                     <span className="w-24 text-sm text-gray-500 text-right">
-                      (Σ {result.cumulative_variance[index]}%)
+                      (Σ {result.cumulative_variance?.[index]}%)
                     </span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
+
+          {/* Interpretation */}
+          {result.interpretation && (
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+              <h3 className="font-semibold text-yellow-900 mb-2">Interpretação</h3>
+              <ul className="text-sm text-yellow-800 space-y-1">
+                <li>Variância do 1º componente: <strong>{result.interpretation.dominant_component_variance}%</strong></li>
+                <li>Complexidade dos dados: <strong>{result.interpretation.complexity}</strong></li>
+                <li>Componentes para 80%: <strong>{result.interpretation.components_for_80_variance}</strong></li>
+              </ul>
+            </div>
+          )}
 
           {/* Loadings */}
           <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
@@ -288,22 +314,22 @@ const SvdPurity = () => {
                 <thead>
                   <tr>
                     <th className="px-3 py-2 text-left text-xs font-medium text-gray-500">
-                      Impureza
+                      Componente
                     </th>
-                    {result.loadings[0]?.map((_, i) => (
+                    {result.loadings?.[0]?.map((_, i) => (
                       <th
                         key={i}
                         className="px-3 py-2 text-left text-xs font-medium text-gray-500"
                       >
-                        PC{i + 1}
+                        Imp. {i + 1}
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  {result.loadings.map((row, i) => (
+                  {result.loadings?.map((row, i) => (
                     <tr key={i} className="hover:bg-gray-50">
-                      <td className="px-3 py-2 font-medium">Impureza {i + 1}</td>
+                      <td className="px-3 py-2 font-medium">PC{i + 1}</td>
                       {row.map((val, j) => (
                         <td
                           key={j}

@@ -55,7 +55,7 @@ const Descriptive = () => {
         setError(response.message || 'Erro ao calcular estatísticas');
       }
     } catch (err) {
-      setError('Erro ao conectar com o servidor R. Verifique se está ativo.');
+      setError('Erro ao executar análise. Verifique os dados.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -73,8 +73,8 @@ const Descriptive = () => {
   };
 
   const getKurtosisInterpretation = (kurt) => {
-    if (kurt < -1) return 'Platicúrtica (cauda leve)';
-    if (kurt > 1) return 'Leptocúrtica (cauda pesada)';
+    if (kurt < 2.5) return 'Platicúrtica (cauda leve)';
+    if (kurt > 3.5) return 'Leptocúrtica (cauda pesada)';
     return 'Mesocúrtica (normal)';
   };
 
@@ -146,19 +146,19 @@ const Descriptive = () => {
             <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
               <StatCard
                 title="Média Aritmética"
-                value={result.central_tendency.mean}
+                value={result.central?.mean}
                 subtitle="Valor médio dos dados"
                 color="blue"
               />
               <StatCard
                 title="Mediana"
-                value={result.central_tendency.median}
+                value={result.central?.median}
                 subtitle="Valor central (Q2)"
                 color="green"
               />
               <StatCard
                 title="Moda"
-                value={result.central_tendency.mode || 'N/A'}
+                value={result.central?.mode || 'N/A'}
                 subtitle="Valor mais frequente"
                 color="purple"
               />
@@ -173,35 +173,35 @@ const Descriptive = () => {
             <div className="p-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               <StatCard
                 title="Desvio Padrão"
-                value={result.dispersion.standard_deviation}
+                value={result.dispersion?.std_dev}
                 color="orange"
               />
               <StatCard
                 title="Variância"
-                value={result.dispersion.variance}
+                value={result.dispersion?.variance}
                 color="orange"
               />
               <StatCard
                 title="CV (%)"
-                value={`${result.dispersion.coefficient_of_variation}%`}
+                value={result.dispersion?.cv_percent ? `${result.dispersion.cv_percent.toFixed(2)}%` : 'N/A'}
                 subtitle="Coef. de Variação"
                 color="yellow"
               />
               <StatCard
                 title="Amplitude"
-                value={result.dispersion.range}
+                value={result.dispersion?.range}
                 subtitle="Max - Min"
                 color="red"
               />
               <StatCard
                 title="IQR"
-                value={result.dispersion.iqr}
+                value={result.dispersion?.iqr}
                 subtitle="Intervalo Interquartil"
                 color="pink"
               />
               <StatCard
                 title="Erro Padrão"
-                value={result.dispersion.standard_error}
+                value={result.dispersion?.standard_error}
                 color="gray"
               />
             </div>
@@ -217,28 +217,28 @@ const Descriptive = () => {
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                 <StatCard
                   title="Mínimo"
-                  value={result.distribution.minimum}
+                  value={result.distribution?.min}
                   color="blue"
                 />
                 <StatCard
                   title="Q1 (25%)"
-                  value={result.distribution.Q1}
+                  value={result.distribution?.q1}
                   color="teal"
                 />
                 <StatCard
                   title="Q2 (50%)"
-                  value={result.distribution.Q2}
+                  value={result.distribution?.q2}
                   subtitle="Mediana"
                   color="green"
                 />
                 <StatCard
                   title="Q3 (75%)"
-                  value={result.distribution.Q3}
+                  value={result.distribution?.q3}
                   color="teal"
                 />
                 <StatCard
                   title="Máximo"
-                  value={result.distribution.maximum}
+                  value={result.distribution?.max}
                   color="blue"
                 />
               </div>
@@ -251,15 +251,15 @@ const Descriptive = () => {
                       Assimetria (Skewness)
                     </span>
                     {(() => {
-                      const { icon: Icon } = getSkewnessInterpretation(result.distribution.skewness);
+                      const { icon: Icon } = getSkewnessInterpretation(result.distribution?.skewness || 0);
                       return <Icon className="w-4 h-4 text-gray-500" />;
                     })()}
                   </div>
                   <p className="text-2xl font-bold text-gray-900">
-                    {result.distribution.skewness}
+                    {result.distribution?.skewness}
                   </p>
                   <p className="text-sm text-gray-500 mt-1">
-                    {getSkewnessInterpretation(result.distribution.skewness).text}
+                    {result.interpretation?.skewness || getSkewnessInterpretation(result.distribution?.skewness || 0).text}
                   </p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4 border">
@@ -267,10 +267,10 @@ const Descriptive = () => {
                     Curtose (Kurtosis)
                   </span>
                   <p className="text-2xl font-bold text-gray-900 mt-2">
-                    {result.distribution.kurtosis}
+                    {result.distribution?.kurtosis}
                   </p>
                   <p className="text-sm text-gray-500 mt-1">
-                    {getKurtosisInterpretation(result.distribution.kurtosis)}
+                    {result.interpretation?.kurtosis || getKurtosisInterpretation(result.distribution?.kurtosis || 3)}
                   </p>
                 </div>
               </div>
@@ -285,7 +285,7 @@ const Descriptive = () => {
             <div className="p-4">
               <div className="flex items-center justify-center space-x-4">
                 <span className="text-lg font-semibold text-blue-600">
-                  {result.confidence_interval_95.lower}
+                  {result.confidence?.ci_95_lower}
                 </span>
                 <div className="flex-1 max-w-md h-2 bg-blue-100 rounded-full relative">
                   <div
@@ -295,16 +295,16 @@ const Descriptive = () => {
                   <div
                     className="absolute w-3 h-3 bg-green-500 rounded-full top-1/2 -translate-y-1/2"
                     style={{ left: '50%', transform: 'translate(-50%, -50%)' }}
-                    title={`Média: ${result.central_tendency.mean}`}
+                    title={`Média: ${result.central?.mean}`}
                   />
                 </div>
                 <span className="text-lg font-semibold text-blue-600">
-                  {result.confidence_interval_95.upper}
+                  {result.confidence?.ci_95_upper}
                 </span>
               </div>
               <p className="text-center text-sm text-gray-500 mt-2">
-                A média populacional está entre {result.confidence_interval_95.lower} e{' '}
-                {result.confidence_interval_95.upper} com 95% de confiança
+                A média populacional está entre {result.confidence?.ci_95_lower} e{' '}
+                {result.confidence?.ci_95_upper} com 95% de confiança
               </p>
             </div>
           </div>

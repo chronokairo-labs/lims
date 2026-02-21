@@ -39,7 +39,6 @@ const SvdConcentration = () => {
       return;
     }
 
-    // Verificar se todas as linhas têm o mesmo número de colunas
     if (!matrix.every((row) => row.length === colCount)) {
       setError('Todas as linhas devem ter o mesmo número de colunas');
       setLoading(false);
@@ -55,7 +54,7 @@ const SvdConcentration = () => {
         setError(response.message || 'Erro ao executar SVD');
       }
     } catch (err) {
-      setError('Erro ao conectar com o servidor R. Verifique se está ativo.');
+      setError('Erro ao executar análise. Verifique os dados.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -63,7 +62,6 @@ const SvdConcentration = () => {
   };
 
   const loadSampleData = () => {
-    // Matriz de exemplo: amostras x analitos (concentrações)
     setMatrixInput(`10.5, 20.3, 15.2, 8.7
 10.8, 19.9, 14.8, 9.1
 11.2, 20.5, 15.5, 8.5
@@ -144,27 +142,33 @@ const SvdConcentration = () => {
       {/* Results */}
       {result && (
         <div className="space-y-6">
-          {/* Dimension Reduction */}
+          {/* Summary */}
           <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-            <h3 className="font-semibold text-green-900 mb-4">Redução de Dimensionalidade</h3>
-            <div className="grid grid-cols-3 gap-4 text-center">
+            <h3 className="font-semibold text-green-900 mb-4">Resumo da Análise</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
                 <p className="text-3xl font-bold text-gray-900">
-                  {result.dimension_reduction.original_dimensions}
+                  {result.n_samples}
                 </p>
-                <p className="text-sm text-gray-600">Dimensões Originais</p>
+                <p className="text-sm text-gray-600">Amostras</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-gray-900">
+                  {result.n_variables}
+                </p>
+                <p className="text-sm text-gray-600">Variáveis</p>
               </div>
               <div>
                 <p className="text-3xl font-bold text-green-600">
-                  {result.dimension_reduction.recommended_dimensions}
+                  {result.important_components}
                 </p>
-                <p className="text-sm text-gray-600">Dimensões Recomendadas</p>
+                <p className="text-sm text-gray-600">Componentes Importantes</p>
               </div>
               <div>
                 <p className="text-3xl font-bold text-blue-600">
-                  {result.dimension_reduction.reduction_percentage}%
+                  {result.interpretation?.components_for_80_variance || '-'}
                 </p>
-                <p className="text-sm text-gray-600">Redução</p>
+                <p className="text-sm text-gray-600">PCs para 80%</p>
               </div>
             </div>
           </div>
@@ -176,7 +180,7 @@ const SvdConcentration = () => {
             </div>
             <div className="p-4">
               <div className="space-y-3">
-                {result.variance_explained.map((variance, index) => (
+                {result.variance_explained?.map((variance, index) => (
                   <div key={index} className="flex items-center">
                     <span className="w-24 text-sm text-gray-600">
                       Comp. {index + 1}
@@ -191,7 +195,7 @@ const SvdConcentration = () => {
                       {variance}%
                     </span>
                     <span className="w-24 text-sm text-gray-500 text-right">
-                      (Σ {result.cumulative_variance[index]}%)
+                      (Σ {result.cumulative_variance?.[index]}%)
                     </span>
                   </div>
                 ))}
@@ -206,7 +210,7 @@ const SvdConcentration = () => {
             </div>
             <div className="p-4">
               <div className="flex flex-wrap gap-2">
-                {result.singular_values.map((sv, index) => (
+                {result.singular_values?.map((sv, index) => (
                   <span
                     key={index}
                     className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm"
@@ -232,7 +236,7 @@ const SvdConcentration = () => {
                     <th className="px-3 py-2 text-left text-xs font-medium text-gray-500">
                       Amostra
                     </th>
-                    {result.scores[0]?.map((_, i) => (
+                    {result.scores?.[0]?.map((_, i) => (
                       <th
                         key={i}
                         className="px-3 py-2 text-left text-xs font-medium text-gray-500"
@@ -243,7 +247,7 @@ const SvdConcentration = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  {result.scores.map((row, i) => (
+                  {result.scores?.map((row, i) => (
                     <tr key={i} className="hover:bg-gray-50">
                       <td className="px-3 py-2 font-medium">{i + 1}</td>
                       {row.map((val, j) => (
@@ -270,22 +274,22 @@ const SvdConcentration = () => {
                 <thead>
                   <tr>
                     <th className="px-3 py-2 text-left text-xs font-medium text-gray-500">
-                      Variável
+                      Componente
                     </th>
-                    {result.loadings[0]?.map((_, i) => (
+                    {result.loadings?.[0]?.map((_, i) => (
                       <th
                         key={i}
                         className="px-3 py-2 text-left text-xs font-medium text-gray-500"
                       >
-                        PC{i + 1}
+                        Var {i + 1}
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  {result.loadings.map((row, i) => (
+                  {result.loadings?.map((row, i) => (
                     <tr key={i} className="hover:bg-gray-50">
-                      <td className="px-3 py-2 font-medium">Analito {i + 1}</td>
+                      <td className="px-3 py-2 font-medium">PC{i + 1}</td>
                       {row.map((val, j) => (
                         <td
                           key={j}
@@ -304,6 +308,17 @@ const SvdConcentration = () => {
               </table>
             </div>
           </div>
+
+          {/* Interpretation */}
+          {result.interpretation && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-900 mb-2">Interpretação</h4>
+              <ul className="text-sm text-blue-800 space-y-1">
+                <li>Variância do 1º componente: <strong>{result.interpretation.dominant_component_variance}%</strong></li>
+                <li>Complexidade dos dados: <strong>{result.interpretation.complexity}</strong></li>
+              </ul>
+            </div>
+          )}
         </div>
       )}
 

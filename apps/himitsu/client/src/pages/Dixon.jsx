@@ -11,7 +11,7 @@ import {
 
 const Dixon = () => {
   const [values, setValues] = useState('');
-  const [confidence, setConfidence] = useState(0.95);
+  const [confidence, setConfidence] = useState(95);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -51,7 +51,7 @@ const Dixon = () => {
         setError(response.message || 'Erro ao executar o teste');
       }
     } catch (err) {
-      setError('Erro ao conectar com o servidor R. Verifique se está ativo.');
+      setError('Erro ao executar análise. Verifique os dados.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -59,7 +59,6 @@ const Dixon = () => {
   };
 
   const loadSampleData = () => {
-    // Dados de exemplo do MVP
     setValues('10.2, 10.5, 10.3, 10.4, 10.1, 10.6, 15.2, 10.3');
   };
 
@@ -99,12 +98,12 @@ const Dixon = () => {
               </label>
               <select
                 value={confidence}
-                onChange={(e) => setConfidence(parseFloat(e.target.value))}
+                onChange={(e) => setConfidence(parseInt(e.target.value))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
               >
-                <option value={0.90}>90%</option>
-                <option value={0.95}>95%</option>
-                <option value={0.99}>99%</option>
+                <option value={90}>90%</option>
+                <option value={95}>95%</option>
+                <option value={99}>99%</option>
               </select>
             </div>
             <div className="flex items-end gap-2">
@@ -144,12 +143,12 @@ const Dixon = () => {
         <div className="space-y-4">
           {/* Summary */}
           <div className={`rounded-lg p-6 ${
-            result.outliers_detected 
+            result.outliers?.length > 0 
               ? 'bg-yellow-50 border border-yellow-200' 
               : 'bg-green-50 border border-green-200'
           }`}>
             <div className="flex items-center mb-4">
-              {result.outliers_detected ? (
+              {result.outliers?.length > 0 ? (
                 <>
                   <AlertTriangle className="w-6 h-6 text-yellow-600 mr-2" />
                   <h2 className="text-lg font-semibold text-yellow-900">
@@ -172,15 +171,15 @@ const Dixon = () => {
               </div>
               <div>
                 <span className="text-gray-600">Nível de confiança:</span>
-                <p className="font-semibold">{result.confidence_percent}</p>
+                <p className="font-semibold">{result.confidence_level}%</p>
               </div>
               <div>
                 <span className="text-gray-600">Q crítico:</span>
-                <p className="font-semibold">{result.Q_critical}</p>
+                <p className="font-semibold">{result.critical_value}</p>
               </div>
               <div>
                 <span className="text-gray-600">Outliers encontrados:</span>
-                <p className="font-semibold">{result.outlier_count}</p>
+                <p className="font-semibold">{result.outliers?.length || 0}</p>
               </div>
             </div>
           </div>
@@ -194,35 +193,35 @@ const Dixon = () => {
               {/* Q Values */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className={`p-4 rounded-lg ${
-                  result.min_is_outlier ? 'bg-red-50 border border-red-200' : 'bg-gray-50'
+                  result.low_outlier ? 'bg-red-50 border border-red-200' : 'bg-gray-50'
                 }`}>
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">Q mínimo (valor menor)</span>
-                    {result.min_is_outlier ? (
+                    {result.low_outlier ? (
                       <XCircle className="w-5 h-5 text-red-500" />
                     ) : (
                       <CheckCircle className="w-5 h-5 text-green-500" />
                     )}
                   </div>
-                  <p className="text-2xl font-bold mt-2">{result.Q_min}</p>
+                  <p className="text-2xl font-bold mt-2">{result.q_low}</p>
                   <p className="text-sm text-gray-500">
-                    {result.min_is_outlier ? 'Outlier detectado' : 'Dentro do limite'}
+                    {result.low_outlier ? 'Outlier detectado' : 'Dentro do limite'}
                   </p>
                 </div>
                 <div className={`p-4 rounded-lg ${
-                  result.max_is_outlier ? 'bg-red-50 border border-red-200' : 'bg-gray-50'
+                  result.high_outlier ? 'bg-red-50 border border-red-200' : 'bg-gray-50'
                 }`}>
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">Q máximo (valor maior)</span>
-                    {result.max_is_outlier ? (
+                    {result.high_outlier ? (
                       <XCircle className="w-5 h-5 text-red-500" />
                     ) : (
                       <CheckCircle className="w-5 h-5 text-green-500" />
                     )}
                   </div>
-                  <p className="text-2xl font-bold mt-2">{result.Q_max}</p>
+                  <p className="text-2xl font-bold mt-2">{result.q_high}</p>
                   <p className="text-sm text-gray-500">
-                    {result.max_is_outlier ? 'Outlier detectado' : 'Dentro do limite'}
+                    {result.high_outlier ? 'Outlier detectado' : 'Dentro do limite'}
                   </p>
                 </div>
               </div>
@@ -233,9 +232,9 @@ const Dixon = () => {
                   Valores Ordenados
                 </h4>
                 <div className="flex flex-wrap gap-2">
-                  {result.sorted_values.map((value, index) => {
-                    const isMinOutlier = result.min_is_outlier && index === 0;
-                    const isMaxOutlier = result.max_is_outlier && index === result.sorted_values.length - 1;
+                  {result.sorted_data?.map((value, index) => {
+                    const isMinOutlier = result.low_outlier && index === 0;
+                    const isMaxOutlier = result.high_outlier && index === result.sorted_data.length - 1;
                     
                     return (
                       <span
@@ -255,13 +254,13 @@ const Dixon = () => {
               </div>
 
               {/* Clean Values */}
-              {result.clean_values && result.clean_values.length !== result.sorted_values.length && (
+              {result.clean_data && result.clean_data.length !== result.sorted_data?.length && (
                 <div>
                   <h4 className="text-sm font-medium text-gray-700 mb-2">
                     Valores Limpos (sem outliers)
                   </h4>
                   <div className="flex flex-wrap gap-2">
-                    {result.clean_values.map((value, index) => (
+                    {result.clean_data.map((value, index) => (
                       <span
                         key={index}
                         className="px-3 py-1 rounded-full text-sm bg-green-100 text-green-800"
