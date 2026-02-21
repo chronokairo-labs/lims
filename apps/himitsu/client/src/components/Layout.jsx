@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import Sidebar from './Sidebar';
+import FormulaPanel from './FormulaPanel';
 
 const Layout = () => {
   return (
@@ -24,6 +25,9 @@ const Layout = () => {
           </div>
         </footer>
       </div>
+      
+      {/* Formula Panel (Secondary Sidebar) */}
+      <FormulaPanel />
     </div>
   );
 };

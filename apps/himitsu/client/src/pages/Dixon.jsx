@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { analysisService } from '../services/api';
+import { useFormulaPanel } from '../hooks/useFormulaPanel';
 import {
   FlaskConical,
   Play,
@@ -8,6 +9,7 @@ import {
   XCircle,
   Info,
   Beaker,
+  BookOpen,
 } from 'lucide-react';
 
 const Dixon = () => {
@@ -16,6 +18,7 @@ const Dixon = () => {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const { openPanel } = useFormulaPanel();
 
   const parseValues = (input) => {
     return input
@@ -61,6 +64,45 @@ const Dixon = () => {
 
   const loadSampleData = () => {
     setValues('10.2, 10.5, 10.3, 10.4, 10.1, 10.6, 15.2, 10.3');
+  };
+
+  const showFormulas = () => {
+    if (!result) return;
+
+    const sortedStr = result.sorted_data?.join(', ') || '';
+    const n = result.n;
+    const x1 = result.sorted_data?.[0];
+    const x2 = result.sorted_data?.[1];
+    const xn = result.sorted_data?.[n - 1];
+    const xn1 = result.sorted_data?.[n - 2];
+    const range = xn - x1;
+
+    const formulas = [
+      {
+        label: 'Fórmula Q mínimo',
+        latex: 'Q_{\\min} = \\frac{x_{(2)} - x_{(1)}}{x_{(n)} - x_{(1)}}',
+        values: `Q_{\\min} = \\frac{${x2} - ${x1}}{${xn} - ${x1}} = \\frac{${(x2 - x1).toFixed(4)}}{${range.toFixed(4)}}`,
+        result: result.q_low
+      },
+      {
+        label: 'Fórmula Q máximo',
+        latex: 'Q_{\\max} = \\frac{x_{(n)} - x_{(n-1)}}{x_{(n)} - x_{(1)}}',
+        values: `Q_{\\max} = \\frac{${xn} - ${xn1}}{${xn} - ${x1}} = \\frac{${(xn - xn1).toFixed(4)}}{${range.toFixed(4)}}`,
+        result: result.q_high
+      },
+      {
+        label: 'Critério de decisão',
+        latex: `Q_{calc} > Q_{crit} \\Rightarrow \\text{Outlier}`,
+        values: `Q_{crit(${result.confidence_level}\\%, n=${n})} = ${result.critical_value}`,
+      },
+      {
+        label: 'Dados ordenados',
+        latex: `x_{(1)} \\leq x_{(2)} \\leq \\cdots \\leq x_{(n)}`,
+        values: sortedStr,
+      }
+    ];
+
+    openPanel('Teste de Dixon', formulas);
   };
 
   return (
@@ -155,26 +197,35 @@ const Dixon = () => {
               ? 'border-[var(--color-gold)]' 
               : 'border-green-500'
           }`}>
-            <div className={`px-5 py-4 flex items-center gap-3 ${
+            <div className={`px-5 py-4 flex items-center justify-between ${
               result.outliers?.length > 0 
                 ? 'bg-[rgba(194,168,93,0.1)]' 
                 : 'bg-green-50 dark:bg-green-900/20'
             }`}>
-              {result.outliers?.length > 0 ? (
-                <>
-                  <AlertTriangle className="w-6 h-6 text-[var(--color-gold)]" />
-                  <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-                    Outliers Detectados
-                  </h2>
-                </>
-              ) : (
-                <>
-                  <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
-                  <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-                    Nenhum Outlier Detectado
-                  </h2>
-                </>
-              )}
+              <div className="flex items-center gap-3">
+                {result.outliers?.length > 0 ? (
+                  <>
+                    <AlertTriangle className="w-6 h-6 text-[var(--color-gold)]" />
+                    <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+                      Outliers Detectados
+                    </h2>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
+                    <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+                      Nenhum Outlier Detectado
+                    </h2>
+                  </>
+                )}
+              </div>
+              <button
+                onClick={showFormulas}
+                className="lab-btn-accent flex items-center gap-2 text-sm"
+              >
+                <BookOpen className="w-4 h-4" />
+                Ver Fórmulas
+              </button>
             </div>
             <div className="p-5 grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="text-center">
