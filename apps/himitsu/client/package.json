@@ -1,6 +1,6 @@
 {
   "name": "himitsu",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Sistema de Análise de Amostragem Química - MVP",
   "main": "main.js",
   "scripts": {
