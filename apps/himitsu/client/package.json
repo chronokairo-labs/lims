@@ -43,7 +43,7 @@
           ]
         }
       ],
-      "icon": "public/icon.ico"
+      "icon": "electron/logo_windows.png"
     },
     "mac": {
       "target": [

@@ -1,9 +1,14 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const analysisEngine = require('./electron/analysisEngine');
 
 // Verificar se estamos em desenvolvimento ou produção
-const isDev = !app.isPackaged;
+// Em dev, o electron:dev script usa concurrently com Vite
+// Verificamos se o VITE_DEV_SERVER_URL existe ou se há um dist/index.html
+const isDev = process.env.VITE_DEV_SERVER_URL || 
+              (process.argv.includes('--dev')) ||
+              (!app.isPackaged && !fs.existsSync(path.join(__dirname, 'dist', 'index.html')));
 
 let mainWindow;
 
@@ -18,18 +23,18 @@ function createWindow() {
       contextIsolation: true,
       preload: path.join(__dirname, 'electron', 'preload.js'),
     },
-    icon: path.join(__dirname, 'public', 'icon.png'),
+    icon: path.join(__dirname, 'electron', 'logo_windows.png'),
     title: 'Himitsu - Análise de Amostragem Química',
   });
 
   // Carregar a aplicação
   if (isDev) {
+    console.log('Running in DEV mode - loading from localhost:5173');
     mainWindow.loadURL('http://localhost:5173');
     mainWindow.webContents.openDevTools();
   } else {
+    console.log('Running in PROD mode - loading from dist/index.html');
     mainWindow.loadFile(path.join(__dirname, 'dist', 'index.html'));
-    // Abrir DevTools em produção para debug (remover depois)
-    mainWindow.webContents.openDevTools();
   }
 
   mainWindow.on('closed', () => {
