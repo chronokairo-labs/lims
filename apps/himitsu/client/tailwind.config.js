@@ -4,29 +4,138 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        /* override the default blue palette with the new roxo profundo scheme */
-        blue: {
-          50: '#F5E1B9',        // bege papel antigo as a light neutral
-          500: '#4B2E83',       // roxo profundo (primary base)
-          600: '#3a246a',       // darker variant
-          700: '#2c1b53'        // even darker for hover states
+        // Paleta laboratorial Himitsu
+        lab: {
+          // Roxo profundo - cor primária
+          purple: {
+            DEFAULT: '#4B2E83',
+            light: '#6B4BA3',
+            dark: '#3A2366',
+            50: '#F0ECF5',
+            100: '#DDD4E8',
+            200: '#B9A7D1',
+            300: '#9479BA',
+            400: '#704CA3',
+            500: '#4B2E83',
+            600: '#3A2366',
+            700: '#2A1A4A',
+            800: '#1A102E',
+            900: '#0A0612',
+          },
+          // Azul noite
+          navy: {
+            DEFAULT: '#1C1F4A',
+            light: '#2D3270',
+            dark: '#12143A',
+            50: '#ECEDF5',
+            100: '#D5D7E8',
+            500: '#1C1F4A',
+            600: '#161840',
+            700: '#101236',
+            800: '#0A0C2C',
+            900: '#040522',
+          },
+          // Preto suave
+          charcoal: {
+            DEFAULT: '#2B2B2B',
+            light: '#404040',
+            lighter: '#555555',
+            dark: '#1A1A1A',
+            50: '#F5F5F5',
+            100: '#E8E8E8',
+            200: '#D1D1D1',
+            300: '#B3B3B3',
+            400: '#8C8C8C',
+            500: '#2B2B2B',
+            600: '#1F1F1F',
+            700: '#141414',
+            800: '#0A0A0A',
+            900: '#000000',
+          },
+          // Dourado discreto - acentos
+          gold: {
+            DEFAULT: '#C2A85D',
+            light: '#D4BE7A',
+            dark: '#A08A3D',
+            50: '#FCF9F0',
+            100: '#F7F0DA',
+            200: '#EDE0B5',
+            300: '#E3D090',
+            400: '#D4BE7A',
+            500: '#C2A85D',
+            600: '#A08A3D',
+            700: '#7E6C30',
+            800: '#5C4E23',
+            900: '#3A3016',
+          },
+          // Bege papel antigo - background light
+          parchment: {
+            DEFAULT: '#F5E1B9',
+            light: '#FAF3E3',
+            dark: '#E8D1A0',
+            50: '#FDFBF6',
+            100: '#FAF3E3',
+            200: '#F5E1B9',
+            300: '#EDD29C',
+            400: '#E5C37F',
+            500: '#DDB462',
+            600: '#C49A3E',
+            700: '#9B7A31',
+            800: '#725A24',
+            900: '#493A17',
+          },
         },
-        /* keep primary alias for convenience (mirrors blue) */
+        // Aliases para facilitar uso
         primary: {
-          50: '#F5E1B9',
+          50: '#F0ECF5',
+          100: '#DDD4E8',
+          200: '#B9A7D1',
+          300: '#9479BA',
+          400: '#704CA3',
           500: '#4B2E83',
-          600: '#3a246a',
-          700: '#2c1b53'
+          600: '#3A2366',
+          700: '#2A1A4A',
+          800: '#1A102E',
+          900: '#0A0612',
         },
-        /* additional palette colors for later use */
-        'azul-noite': '#1C1F4A',
-        'preto-suave': '#2B2B2B',
-        'dourado-discreto': '#C2A85D',
-        'bege-papel-antigo': '#F5E1B9'
-      }
+        accent: {
+          50: '#FCF9F0',
+          100: '#F7F0DA',
+          200: '#EDE0B5',
+          300: '#E3D090',
+          400: '#D4BE7A',
+          500: '#C2A85D',
+          600: '#A08A3D',
+          700: '#7E6C30',
+          800: '#5C4E23',
+          900: '#3A3016',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'Monaco', 'monospace'],
+        display: ['Playfair Display', 'Georgia', 'serif'],
+      },
+      boxShadow: {
+        'lab': '0 2px 8px rgba(75, 46, 131, 0.08)',
+        'lab-md': '0 4px 16px rgba(75, 46, 131, 0.12)',
+        'lab-lg': '0 8px 32px rgba(75, 46, 131, 0.16)',
+        'gold': '0 2px 8px rgba(194, 168, 93, 0.2)',
+      },
+      borderRadius: {
+        'lab': '6px',
+      },
+      backgroundImage: {
+        'grid-pattern': 'linear-gradient(to right, rgba(75, 46, 131, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(75, 46, 131, 0.03) 1px, transparent 1px)',
+        'grid-pattern-dark': 'linear-gradient(to right, rgba(194, 168, 93, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(194, 168, 93, 0.05) 1px, transparent 1px)',
+      },
+      backgroundSize: {
+        'grid': '20px 20px',
+      },
     },
   },
   plugins: [],

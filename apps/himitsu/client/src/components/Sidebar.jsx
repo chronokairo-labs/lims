@@ -8,10 +8,15 @@ import {
   GitBranch,
   Activity,
   FileText,
+  Beaker,
+  Sun,
+  Moon,
 } from 'lucide-react';
+import { useTheme } from '../hooks/useTheme';
 
 const Sidebar = () => {
   const location = useLocation();
+  const { isDark, toggleTheme } = useTheme();
 
   const navigation = [
     { name: 'Dashboard', href: '/', icon: Home, description: 'Visão geral do sistema' },
@@ -25,14 +30,32 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="fixed top-0 left-0 bg-white shadow-sm border-r border-gray-200 w-64 h-screen overflow-y-auto z-10">
-      <div className="p-6">
-        <h2 className="text-lg font-semibold text-gray-900">Himitsu</h2>
-        <p className="text-sm text-gray-600 mt-1">Análise de Amostragem Química</p>
+    <aside className="lab-sidebar">
+      {/* Logo Section */}
+      <div className="p-5 border-b border-[var(--border-light)]">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-[var(--color-purple)] flex items-center justify-center">
+            <Beaker className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold text-[var(--text-primary)] tracking-tight">
+              Himitsu
+            </h1>
+            <p className="text-xs text-[var(--text-tertiary)]">
+              Análise Química
+            </p>
+          </div>
+        </div>
       </div>
 
-      <nav className="px-4 pb-4">
-        <ul className="space-y-2">
+      {/* Navigation */}
+      <nav className="p-4 flex-1">
+        <div className="mb-3">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            Análises
+          </span>
+        </div>
+        <ul className="space-y-1">
           {navigation.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.href;
@@ -41,21 +64,13 @@ const Sidebar = () => {
               <li key={item.name}>
                 <Link
                   to={item.href}
-                  className={`group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                    isActive
-                      ? 'bg-primary-100 text-primary-700 border-r-2 border-primary-700'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                  }`}
+                  className={`lab-nav-item ${isActive ? 'active' : ''}`}
                   title={item.description}
                 >
-                  <Icon
-                    className={`mr-3 h-5 w-5 flex-shrink-0 ${
-                      isActive
-                        ? 'text-primary-500'
-                        : 'text-gray-400 group-hover:text-gray-500'
-                    }`}
-                  />
-                  {item.name}
+                  <Icon className={`mr-3 h-4 w-4 flex-shrink-0 ${
+                    isActive ? 'text-[var(--color-gold)]' : 'text-[var(--text-tertiary)]'
+                  }`} />
+                  <span>{item.name}</span>
                 </Link>
               </li>
             );
@@ -63,13 +78,41 @@ const Sidebar = () => {
         </ul>
       </nav>
 
-      <div className="px-4 py-4 border-t border-gray-200">
-        <div className="text-xs text-gray-500">
-          <p className="font-medium">MVP v1.0.0</p>
-          <p>Backend: R/Plumber</p>
+      {/* Theme Toggle & Version */}
+      <div className="p-4 border-t border-[var(--border-light)]">
+        {/* Theme Toggle */}
+        <button
+          onClick={toggleTheme}
+          className="w-full flex items-center justify-between px-3 py-2.5 rounded-md text-sm
+                     bg-[var(--bg-hover)] hover:bg-[var(--bg-active)] transition-colors"
+        >
+          <span className="flex items-center gap-2 text-[var(--text-secondary)]">
+            {isDark ? (
+              <Moon className="w-4 h-4" />
+            ) : (
+              <Sun className="w-4 h-4" />
+            )}
+            {isDark ? 'Modo Escuro' : 'Modo Claro'}
+          </span>
+          <div className={`w-8 h-4 rounded-full p-0.5 transition-colors ${
+            isDark ? 'bg-[var(--color-gold)]' : 'bg-[var(--border-medium)]'
+          }`}>
+            <div className={`w-3 h-3 rounded-full bg-white transition-transform ${
+              isDark ? 'translate-x-4' : 'translate-x-0'
+            }`} />
+          </div>
+        </button>
+        
+        {/* Version Info */}
+        <div className="mt-4 px-3 text-xs text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            <span>Sistema Ativo</span>
+          </div>
+          <p className="mt-2 opacity-70">MVP v1.0.0 • Electron</p>
         </div>
       </div>
-    </div>
+    </aside>
   );
 };
 
