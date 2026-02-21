@@ -76,7 +76,7 @@ dist
 
 # Gatsby files
 .cache/
-public
+release/
 
 # Vuepress build output
 .vuepress/dist
