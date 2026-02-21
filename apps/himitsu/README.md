@@ -1,26 +1,48 @@
-# 🧪 Himitsu - Sistema de Controle de Qualidade Farmacêutica
+# 🧪 Himitsu - Sistema de Análise de Amostragem Química
 
-> Sistema Inteligente para Monitoramento da Qualidade de Insumos e Produtos Farmacêuticos
+> Sistema para análise estatística de dados de amostragem química, oferecendo ferramentas para processamento, validação e interpretação de resultados analíticos laboratoriais.
 
-[![Node.js](https://img.shields.io/badge/Node.js-16+-green.svg)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-18+-blue.svg)](https://react.dev/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-6+-green.svg)](https://www.mongodb.com/)
-[![License](https://img.shields.io/badge/License-Proprietary-red.svg)]()
+[![R](https://img.shields.io/badge/R-4.0+-276DC3.svg)](https://www.r-project.org/)
+[![Plumber](https://img.shields.io/badge/Plumber-API-green.svg)](https://www.rplumber.io/)
 
 ---
 
-## 📋 Sobre o Projeto
+## 📋 Funcionalidades MVP
 
-O **Himitsu** é um sistema LIMS (Laboratory Information Management System) desenvolvido para automatizar e otimizar o controle de qualidade de insumos e produtos farmacêuticos na **Hisamitsu Pharmaceutical of Brazil**.
+### 1. Amostragem Simples
+- Importação de dados de múltiplas fontes (CSV, Excel)
+- Entrada manual de amostras
+- Rastreabilidade completa
 
-### Principais Funcionalidades
+### 2. Teste de Dixon
+- Identificação de outliers em conjuntos de dados
+- Níveis de confiança: 90%, 95% e 99%
+- Relatório de valores discrepantes
 
-- ✅ **Gestão de Análises Químicas** - CRUD completo com validação
-- ✅ **Detecção de Anomalias** - Identificação automática de desvios
-- ✅ **Autenticação Segura** - JWT com controle de papéis (RBAC)
-- ✅ **Dashboard Interativo** - Visualização de KPIs em tempo real
-- 📋 **Análise Estatística** - SVD, PCA, Teste de Dixon (planejado)
-- 📋 **Integração LIMS** - Conexão com equipamentos (planejado)
+### 3. Estatística Descritiva
+- Tendência central (média, mediana, moda)
+- Dispersão (desvio padrão, CV%, IQR)
+- Distribuição (assimetria, curtose, quartis)
+
+### 4. SVD - Concentração
+- Decomposição em Valores Singulares
+- Redução de dimensionalidade
+- Identificação de padrões
+
+### 5. SVD - Pureza
+- Análise de perfis de impurezas
+- Detecção de amostras anômalas
+- Ranking de impurezas
+
+### 6. PCA
+- Análise de Componentes Principais
+- Visualização de variância explicada
+- Scores e loadings
+
+### 7. Relatórios
+- Geração de relatórios completos
+- Exportação em JSON
 
 ---
 
@@ -28,9 +50,9 @@ O **Himitsu** é um sistema LIMS (Laboratory Information Management System) dese
 
 ### Pré-requisitos
 
-- Node.js 16+
-- MongoDB 6+
-- npm ou pnpm
+- **Node.js 18+** (Frontend)
+- **R 4.0+** (Backend)
+- Pacotes R: plumber, jsonlite, dplyr, tidyr, readr, readxl, ggplot2
 
 ### Instalação
 
@@ -39,14 +61,25 @@ O **Himitsu** é um sistema LIMS (Laboratory Information Management System) dese
 git clone https://github.com/seu-usuario/himitsu.git
 cd himitsu
 
-# Instalar dependências
-npm run install-all
+# Instalar dependências do frontend
+cd client
+npm install
 
-# Configurar ambiente
-cp server/.env.example server/.env
-# Editar server/.env com suas configurações
+# Instalar pacotes R (execute no console R)
+# install.packages(c("plumber", "jsonlite", "dplyr", "tidyr", "readr", "readxl", "ggplot2"))
+```
 
-# Iniciar em modo desenvolvimento
+### Execução
+
+**Terminal 1 - Backend R:**
+```bash
+cd server/R
+Rscript run_server.R
+```
+
+**Terminal 2 - Frontend React:**
+```bash
+cd client
 npm run dev
 ```
 
@@ -54,29 +87,83 @@ npm run dev
 
 | Serviço | URL |
 |---------|-----|
-| Frontend | http://localhost:3000 |
-| Backend | http://localhost:5000 |
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:5000 |
+| Swagger (API docs) | http://localhost:5000/__docs__/ |
 
 ---
 
-## 📖 Documentação
+## 🏗️ Arquitetura
 
-| Documento | Descrição |
-|-----------|-----------|
-| [📁 Índice](./docs/README.md) | Visão geral da documentação |
-| [🏗️ Arquitetura](./docs/ARCHITECTURE.md) | Estrutura e design do sistema |
-| [🔌 API](./docs/API.md) | Endpoints e exemplos |
-| [⚙️ Instalação](./docs/SETUP.md) | Guia detalhado de setup |
-| [👨‍💻 Desenvolvimento](./docs/DEVELOPMENT.md) | Guia para desenvolvedores |
-| [📖 Manual do Usuário](./docs/USER_GUIDE.md) | Como usar o sistema |
+```
+┌─────────────────────────────────────┐
+│         Frontend (React)            │
+│  - Interface do usuário             │
+│  - Visualizações interativas        │
+│  - Upload de arquivos               │
+└──────────────┬──────────────────────┘
+               │ HTTP/REST API
+               ↓
+┌─────────────────────────────────────┐
+│      API Server (Plumber/R)         │
+│  - Endpoints REST                   │
+│  - Validação de dados               │
+│  - Orquestração de análises         │
+└──────────────┬──────────────────────┘
+               │ Chamadas de função
+               ↓
+┌─────────────────────────────────────┐
+│    Engine de Análise (R)            │
+│  - Teste de Dixon                   │
+│  - Estatística descritiva           │
+│  - SVD para concentração/pureza     │
+│  - PCA                              │
+└─────────────────────────────────────┘
+```
 
-### Documentação Específica
+---
 
-- [Análises Químicas](./docs/features/analysis.md)
-- [Análise Estatística](./docs/features/statistics.md)
-- [Detecção de Anomalias](./docs/features/anomaly-detection.md)
-- [Conformidade ANVISA](./docs/compliance/anvisa.md)
-- [Glossário](./docs/reference/glossary.md)
+## 📁 Estrutura do Projeto
+
+```
+himitsu/
+├── client/                 # Frontend React
+│   ├── src/
+│   │   ├── components/     # Componentes reutilizáveis
+│   │   ├── pages/          # Páginas da aplicação
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Samples.jsx
+│   │   │   ├── Dixon.jsx
+│   │   │   ├── Descriptive.jsx
+│   │   │   ├── SvdConcentration.jsx
+│   │   │   ├── SvdPurity.jsx
+│   │   │   ├── PCA.jsx
+│   │   │   └── Reports.jsx
+│   │   └── services/       # Comunicação com API
+│   └── package.json
+├── server/                 # Backend R
+│   └── R/
+│       ├── plumber_api.R   # Definição dos endpoints
+│       ├── analysis_functions.R  # Funções de análise
+│       └── run_server.R    # Script de inicialização
+└── README.md
+```
+
+---
+
+## 🔌 API Endpoints
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | /health | Health check |
+| POST | /api/data/upload | Upload de arquivo CSV/Excel |
+| POST | /api/data/parse | Parse de dados JSON |
+| POST | /api/analysis/dixon | Teste de Dixon |
+| POST | /api/analysis/descriptive | Estatística descritiva |
+| POST | /api/analysis/svd/concentration | SVD para concentração |
+| POST | /api/analysis/svd/purity | SVD para pureza |
+| POST | /api/analysis/pca | Análise PCA |
+| POST | /api/report/generate | Gerar relatório |
 
 ---
 
@@ -85,44 +172,45 @@ npm run dev
 | Camada | Tecnologia |
 |--------|------------|
 | **Frontend** | React 18 + Vite + Tailwind CSS |
-| **Backend** | Node.js + Express.js |
-| **Banco de Dados** | MongoDB + Mongoose |
-| **Autenticação** | JWT |
-| **Visualização** | Chart.js (planejado) |
+| **Backend** | R 4.0+ + Plumber |
+| **Visualização** | Chart.js |
+| **HTTP Client** | Axios |
 
 ---
 
-## 📊 Status do Projeto
+## 📊 Fluxo de Trabalho
 
-| Módulo | Status |
-|--------|--------|
-| Backend API | ✅ Implementado |
-| Frontend React | ✅ Implementado |
-| Autenticação JWT | ✅ Implementado |
-| CRUD de Análises | ✅ Implementado |
-| Detecção de Anomalias | ✅ Básico |
-| Análise Estatística | 🔄 Em desenvolvimento |
-| Integração LIMS | 📋 Planejado |
-
----
-
-## 🏢 Informações do Projeto
-
-| | |
-|---|---|
-| **Desenvolvedor** | Luan Nery |
-| **Instituição** | CIESA - Ciência da Computação |
-| **Período** | 3º Período |
-| **Orientadora** | Janaina de Souza |
-| **Cliente** | Hisamitsu Pharmaceutical of Brazil |
+```
+1. Importação de Dados (Amostragem)
+   ↓
+2. Teste de Dixon (limpeza de outliers)
+   ↓
+3. Estatística Descritiva (análise exploratória)
+   ↓
+4. Escolha do método multivariado:
+   ├→ SVD Concentração (padrões de concentração)
+   ├→ SVD Pureza (padrões de impurezas)
+   └→ PCA (visualização e agrupamento)
+   ↓
+5. Geração de Relatório
+```
 
 ---
 
 ## 📄 Licença
 
-Este é um software proprietário desenvolvido para a Hisamitsu Pharmaceutical of Brazil.
+Este é um software para análise química quantitativa e controle de qualidade.
 
 ---
 
-*Última atualização: Fevereiro 2026*
+## 📚 Referências
+
+- Dixon, W.J. (1953). "Processing Data for Outliers"
+- Jolliffe, I.T. (2002). "Principal Component Analysis"
+- ISO 5725: Accuracy of measurement methods
+- ICH Q2(R1): Validation of Analytical Procedures
+
+---
+
+*MVP v1.0.0 - Fevereiro 2026*
 

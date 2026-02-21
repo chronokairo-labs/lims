@@ -1,20 +1,8 @@
 import { Outlet } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
 import Header from './Header';
 import Sidebar from './Sidebar';
-import LoadingSpinner from './LoadingSpinner';
 
 const Layout = () => {
-  const { loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <LoadingSpinner size="large" />
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-gray-50">
       <Sidebar />

@@ -1,435 +1,373 @@
-import { useState, useEffect } from 'react';
-import { useAuth } from '../hooks/useAuth';
-import { sampleService } from '../services/api';
+import { useState, useCallback } from 'react';
+import { dataService } from '../services/api';
 import {
-    Plus,
-    Search,
-    Filter,
-    Barcode,
-    Calendar,
-    User,
-    CheckCircle,
-    XCircle,
-    Clock,
-    Edit,
-    Eye
+  Upload,
+  FileSpreadsheet,
+  Table,
+  X,
+  Plus,
+  Trash2,
+  Download,
+  CheckCircle,
+  AlertCircle,
 } from 'lucide-react';
 
-const StatusBadge = ({ status }) => {
-    const statusConfig = {
-        registered: { label: 'Registrada', color: 'bg-blue-100 text-blue-800', icon: CheckCircle },
-        in_analysis: { label: 'Em Análise', color: 'bg-yellow-100 text-yellow-800', icon: Clock },
-        completed: { label: 'Concluída', color: 'bg-green-100 text-green-800', icon: CheckCircle },
-        rejected: { label: 'Rejeitada', color: 'bg-red-100 text-red-800', icon: XCircle },
-    };
-
-    const config = statusConfig[status] || statusConfig.registered;
-    const Icon = config.icon;
-
-    return (
-        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${config.color}`}>
-            <Icon className="w-3 h-3 mr-1" />
-            {config.label}
-        </span>
-    );
-};
-
 const Samples = () => {
-    const { user } = useAuth();
-    const [samples, setSamples] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [showCreateModal, setShowCreateModal] = useState(false);
-    const [filters, setFilters] = useState({
-        search: '',
-        status: '',
-        dateFrom: '',
-        dateTo: ''
+  const [samples, setSamples] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [showManualInput, setShowManualInput] = useState(false);
+  const [manualData, setManualData] = useState({
+    id: '',
+    analyte: '',
+    concentration: '',
+    purity: '',
+    date: '',
+    operator: '',
+  });
+
+  const handleDrag = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === 'dragenter' || e.type === 'dragover') {
+      setDragActive(true);
+    } else if (e.type === 'dragleave') {
+      setDragActive(false);
+    }
+  }, []);
+
+  const handleDrop = useCallback(async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      await handleFile(e.dataTransfer.files[0]);
+    }
+  }, []);
+
+  const handleFileInput = async (e) => {
+    if (e.target.files && e.target.files[0]) {
+      await handleFile(e.target.files[0]);
+    }
+  };
+
+  const handleFile = async (file) => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const result = await dataService.uploadFile(file);
+      
+      if (result.success && result.data) {
+        const formattedData = result.data.map((row, index) => ({
+          id: row.id || `SMP-${String(index + 1).padStart(4, '0')}`,
+          ...row,
+        }));
+        setSamples(formattedData);
+      } else {
+        setError(result.message || 'Erro ao processar arquivo');
+      }
+    } catch (err) {
+      setError('Erro ao fazer upload do arquivo. Verifique se o servidor R está ativo.');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleManualAdd = () => {
+    if (!manualData.id || !manualData.concentration) {
+      setError('ID e Concentração são obrigatórios');
+      return;
+    }
+
+    const newSample = {
+      ...manualData,
+      concentration: parseFloat(manualData.concentration),
+      purity: manualData.purity ? parseFloat(manualData.purity) : null,
+    };
+
+    setSamples([...samples, newSample]);
+    setManualData({
+      id: '',
+      analyte: '',
+      concentration: '',
+      purity: '',
+      date: '',
+      operator: '',
     });
-    const [newSample, setNewSample] = useState({
-        sampleName: '',
-        batchNumber: '',
-        productName: '',
-        manufacturer: '',
-        expiryDate: '',
-        storageConditions: '',
-        priority: 'normal',
-        tests: []
-    });
+    setShowManualInput(false);
+    setError(null);
+  };
 
-    useEffect(() => {
-        fetchSamples();
-    }, [filters]);
+  const removeSample = (index) => {
+    setSamples(samples.filter((_, i) => i !== index));
+  };
 
-    const fetchSamples = async () => {
-        try {
-            setLoading(true);
-            const data = await sampleService.getSamples(filters);
-            setSamples(data);
-        } catch (error) {
-            console.error('Erro ao buscar amostras:', error);
-            // Mock data for demonstration
-            setSamples([
-                {
-                    id: '1',
-                    sampleCode: 'SMP-2024-001',
-                    sampleName: 'Paracetamol 500mg',
-                    batchNumber: 'BT-2024-045',
-                    productName: 'Paracetamol comprimidos',
-                    manufacturer: 'FarmaLab',
-                    status: 'registered',
-                    createdAt: '2024-02-03',
-                    responsibleAnalyst: 'João Silva',
-                    priority: 'high'
-                }
-            ]);
-        } finally {
-            setLoading(false);
-        }
-    };
+  const clearAll = () => {
+    setSamples([]);
+    setError(null);
+  };
 
-    const handleCreateSample = async (e) => {
-        e.preventDefault();
-        try {
-            await sampleService.createSample(newSample);
-            setShowCreateModal(false);
-            setNewSample({
-                sampleName: '',
-                batchNumber: '',
-                productName: '',
-                manufacturer: '',
-                expiryDate: '',
-                storageConditions: '',
-                priority: 'normal',
-                tests: []
-            });
-            fetchSamples();
-        } catch (error) {
-            console.error('Erro ao criar amostra:', error);
-        }
-    };
+  const exportData = () => {
+    const csv = [
+      Object.keys(samples[0] || {}).join(','),
+      ...samples.map((s) => Object.values(s).join(',')),
+    ].join('\n');
 
-    const generateBarcode = () => {
-        const timestamp = Date.now();
-        const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-        return `SMP-${timestamp}-${random}`;
-    };
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'amostras.csv';
+    a.click();
+  };
 
-    return (
-        <div className="space-y-6">
-            {/* Header */}
-            <div className="flex justify-between items-center">
-                <div>
-                    <h1 className="text-2xl font-bold text-gray-900">Gestão de Amostras</h1>
-                    <p className="text-gray-600">Registro, rastreamento e controle de amostras laboratoriais</p>
-                </div>
-                {(user?.role === 'admin' || user?.role === 'analyst') && (
-                    <button
-                        onClick={() => setShowCreateModal(true)}
-                        className="inline-flex items-center px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors"
-                    >
-                        <Plus className="w-4 h-4 mr-2" />
-                        Nova Amostra
-                    </button>
-                )}
-            </div>
+  // Salvar dados no localStorage para uso em outras páginas
+  const saveToSession = () => {
+    localStorage.setItem('himitsu_samples', JSON.stringify(samples));
+    alert('Dados salvos na sessão! Podem ser usados nas outras análises.');
+  };
 
-            {/* Statistics Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-white p-4 rounded-lg shadow-sm border">
-                    <div className="flex items-center">
-                        <div className="p-2 bg-blue-100 rounded-lg">
-                            <Barcode className="w-5 h-5 text-blue-600" />
-                        </div>
-                        <div className="ml-3">
-                            <p className="text-sm font-medium text-gray-600">Total de Amostras</p>
-                            <p className="text-xl font-semibold text-gray-900">{samples.length}</p>
-                        </div>
-                    </div>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm border">
-                    <div className="flex items-center">
-                        <div className="p-2 bg-yellow-100 rounded-lg">
-                            <Clock className="w-5 h-5 text-yellow-600" />
-                        </div>
-                        <div className="ml-3">
-                            <p className="text-sm font-medium text-gray-600">Em Análise</p>
-                            <p className="text-xl font-semibold text-gray-900">
-                                {samples.filter(s => s.status === 'in_analysis').length}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm border">
-                    <div className="flex items-center">
-                        <div className="p-2 bg-green-100 rounded-lg">
-                            <CheckCircle className="w-5 h-5 text-green-600" />
-                        </div>
-                        <div className="ml-3">
-                            <p className="text-sm font-medium text-gray-600">Concluídas</p>
-                            <p className="text-xl font-semibold text-gray-900">
-                                {samples.filter(s => s.status === 'completed').length}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm border">
-                    <div className="flex items-center">
-                        <div className="p-2 bg-red-100 rounded-lg">
-                            <XCircle className="w-5 h-5 text-red-600" />
-                        </div>
-                        <div className="ml-3">
-                            <p className="text-sm font-medium text-gray-600">Rejeitadas</p>
-                            <p className="text-xl font-semibold text-gray-900">
-                                {samples.filter(s => s.status === 'rejected').length}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Filters */}
-            <div className="bg-white p-4 rounded-lg shadow-sm border">
-                <div className="flex flex-col md:flex-row gap-4">
-                    <div className="flex-1">
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                            <input
-                                type="text"
-                                placeholder="Buscar por nome, lote ou código..."
-                                value={filters.search}
-                                onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-                                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                            />
-                        </div>
-                    </div>
-                    <div className="flex gap-2">
-                        <select
-                            value={filters.status}
-                            onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                            className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                        >
-                            <option value="">Todos os Status</option>
-                            <option value="registered">Registrada</option>
-                            <option value="in_analysis">Em Análise</option>
-                            <option value="completed">Concluída</option>
-                            <option value="rejected">Rejeitada</option>
-                        </select>
-                        <input
-                            type="date"
-                            value={filters.dateFrom}
-                            onChange={(e) => setFilters({ ...filters, dateFrom: e.target.value })}
-                            className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                            placeholder="Data inicial"
-                        />
-                        <input
-                            type="date"
-                            value={filters.dateTo}
-                            onChange={(e) => setFilters({ ...filters, dateTo: e.target.value })}
-                            className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                            placeholder="Data final"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            {/* Samples Table */}
-            <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-                <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-gray-50">
-                            <tr>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Código da Amostra
-                                </th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Nome da Amostra
-                                </th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Lote
-                                </th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Status
-                                </th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Data de Registro
-                                </th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Analista
-                                </th>
-                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Ações
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
-                            {samples.map((sample) => (
-                                <tr key={sample.id} className="hover:bg-gray-50">
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                        {sample.sampleCode}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                        {sample.sampleName}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        {sample.batchNumber}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap">
-                                        <StatusBadge status={sample.status} />
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        {new Date(sample.createdAt).toLocaleDateString('pt-BR')}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        {sample.responsibleAnalyst}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                        <div className="flex space-x-2">
-                                            <button className="text-primary-600 hover:text-primary-900">
-                                                <Eye className="w-4 h-4" />
-                                            </button>
-                                            <button className="text-gray-600 hover:text-gray-900">
-                                                <Edit className="w-4 h-4" />
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            {/* Create Sample Modal */}
-            {showCreateModal && (
-                <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-                    <div className="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
-                        <div className="mt-3">
-                            <div className="flex items-center justify-between mb-4">
-                                <h3 className="text-lg font-medium text-gray-900">Nova Amostra</h3>
-                                <button
-                                    onClick={() => setShowCreateModal(false)}
-                                    className="text-gray-400 hover:text-gray-600"
-                                >
-                                    <XCircle className="w-6 h-6" />
-                                </button>
-                            </div>
-
-                            <form onSubmit={handleCreateSample} className="space-y-4">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Nome da Amostra</label>
-                                        <input
-                                            type="text"
-                                            required
-                                            value={newSample.sampleName}
-                                            onChange={(e) => setNewSample({ ...newSample, sampleName: e.target.value })}
-                                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Número do Lote</label>
-                                        <input
-                                            type="text"
-                                            required
-                                            value={newSample.batchNumber}
-                                            onChange={(e) => setNewSample({ ...newSample, batchNumber: e.target.value })}
-                                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Nome do Produto</label>
-                                        <input
-                                            type="text"
-                                            required
-                                            value={newSample.productName}
-                                            onChange={(e) => setNewSample({ ...newSample, productName: e.target.value })}
-                                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Fabricante</label>
-                                        <input
-                                            type="text"
-                                            required
-                                            value={newSample.manufacturer}
-                                            onChange={(e) => setNewSample({ ...newSample, manufacturer: e.target.value })}
-                                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Data de Validade</label>
-                                        <input
-                                            type="date"
-                                            value={newSample.expiryDate}
-                                            onChange={(e) => setNewSample({ ...newSample, expiryDate: e.target.value })}
-                                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Condições de Armazenamento</label>
-                                        <input
-                                            type="text"
-                                            value={newSample.storageConditions}
-                                            onChange={(e) => setNewSample({ ...newSample, storageConditions: e.target.value })}
-                                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                                            placeholder="Ex: Temperatura ambiente, refrigerado, etc."
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Prioridade</label>
-                                        <select
-                                            value={newSample.priority}
-                                            onChange={(e) => setNewSample({ ...newSample, priority: e.target.value })}
-                                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                                        >
-                                            <option value="low">Baixa</option>
-                                            <option value="normal">Normal</option>
-                                            <option value="high">Alta</option>
-                                            <option value="urgent">Urgente</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700">Código de Barras</label>
-                                        <div className="flex gap-2">
-                                            <input
-                                                type="text"
-                                                value={newSample.barcode || generateBarcode()}
-                                                readOnly
-                                                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50"
-                                            />
-                                            <button
-                                                type="button"
-                                                onClick={() => setNewSample({ ...newSample, barcode: generateBarcode() })}
-                                                className="mt-1 px-3 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200"
-                                            >
-                                                <Barcode className="w-4 h-4" />
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="flex justify-end gap-3 pt-4">
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowCreateModal(false)}
-                                        className="px-4 py-2 text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                                    >
-                                        Cancelar
-                                    </button>
-                                    <button
-                                        type="submit"
-                                        className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700"
-                                    >
-                                        Criar Amostra
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            )}
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Amostragem Simples</h1>
+          <p className="text-gray-600">
+            Importação e organização de dados de amostras químicas
+          </p>
         </div>
-    );
+        <div className="flex gap-2">
+          {samples.length > 0 && (
+            <>
+              <button
+                onClick={saveToSession}
+                className="inline-flex items-center px-3 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
+              >
+                <CheckCircle className="w-4 h-4 mr-2" />
+                Salvar Sessão
+              </button>
+              <button
+                onClick={exportData}
+                className="inline-flex items-center px-3 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Exportar CSV
+              </button>
+              <button
+                onClick={clearAll}
+                className="inline-flex items-center px-3 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+              >
+                <Trash2 className="w-4 h-4 mr-2" />
+                Limpar
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Error Message */}
+      {error && (
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center">
+          <AlertCircle className="w-5 h-5 text-red-500 mr-2" />
+          <span className="text-red-700">{error}</span>
+          <button onClick={() => setError(null)} className="ml-auto">
+            <X className="w-4 h-4 text-red-500" />
+          </button>
+        </div>
+      )}
+
+      {/* Upload Area */}
+      <div
+        className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+          dragActive
+            ? 'border-primary-500 bg-primary-50'
+            : 'border-gray-300 hover:border-gray-400'
+        }`}
+        onDragEnter={handleDrag}
+        onDragLeave={handleDrag}
+        onDragOver={handleDrag}
+        onDrop={handleDrop}
+      >
+        <Upload className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+        <p className="text-gray-600 mb-2">
+          Arraste e solte um arquivo aqui, ou clique para selecionar
+        </p>
+        <p className="text-sm text-gray-500 mb-4">
+          Formatos aceitos: CSV, Excel (XLSX), TXT
+        </p>
+        <input
+          type="file"
+          accept=".csv,.xlsx,.xls,.txt"
+          onChange={handleFileInput}
+          className="hidden"
+          id="file-input"
+        />
+        <label
+          htmlFor="file-input"
+          className="inline-flex items-center px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 cursor-pointer"
+        >
+          <FileSpreadsheet className="w-4 h-4 mr-2" />
+          Selecionar Arquivo
+        </label>
+      </div>
+
+      {/* Manual Input Option */}
+      <div className="bg-white rounded-lg shadow-sm border p-4">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-semibold text-gray-900">
+            Entrada Manual de Dados
+          </h2>
+          <button
+            onClick={() => setShowManualInput(!showManualInput)}
+            className="inline-flex items-center px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            Adicionar Manualmente
+          </button>
+        </div>
+
+        {showManualInput && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-4">
+            <input
+              type="text"
+              placeholder="ID da Amostra *"
+              value={manualData.id}
+              onChange={(e) => setManualData({ ...manualData, id: e.target.value })}
+              className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+            />
+            <input
+              type="text"
+              placeholder="Analito"
+              value={manualData.analyte}
+              onChange={(e) => setManualData({ ...manualData, analyte: e.target.value })}
+              className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+            />
+            <input
+              type="number"
+              step="0.0001"
+              placeholder="Concentração *"
+              value={manualData.concentration}
+              onChange={(e) =>
+                setManualData({ ...manualData, concentration: e.target.value })
+              }
+              className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+            />
+            <input
+              type="number"
+              step="0.01"
+              placeholder="Pureza (%)"
+              value={manualData.purity}
+              onChange={(e) => setManualData({ ...manualData, purity: e.target.value })}
+              className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+            />
+            <input
+              type="date"
+              placeholder="Data"
+              value={manualData.date}
+              onChange={(e) => setManualData({ ...manualData, date: e.target.value })}
+              className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+            />
+            <input
+              type="text"
+              placeholder="Operador"
+              value={manualData.operator}
+              onChange={(e) =>
+                setManualData({ ...manualData, operator: e.target.value })
+              }
+              className="px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+            />
+            <button
+              onClick={handleManualAdd}
+              className="col-span-2 md:col-span-3 lg:col-span-6 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
+            >
+              Adicionar Amostra
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Loading */}
+      {loading && (
+        <div className="flex items-center justify-center py-8">
+          <div className="loading-spinner mr-3"></div>
+          <span className="text-gray-600">Processando arquivo...</span>
+        </div>
+      )}
+
+      {/* Data Table */}
+      {samples.length > 0 && (
+        <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
+          <div className="p-4 border-b bg-gray-50 flex items-center justify-between">
+            <div className="flex items-center">
+              <Table className="w-5 h-5 text-gray-500 mr-2" />
+              <span className="font-semibold text-gray-900">
+                Dados Carregados ({samples.length} amostras)
+              </span>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-gray-50">
+                <tr>
+                  {Object.keys(samples[0]).map((key) => (
+                    <th
+                      key={key}
+                      className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    >
+                      {key}
+                    </th>
+                  ))}
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Ações
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200">
+                {samples.map((sample, index) => (
+                  <tr key={index} className="hover:bg-gray-50">
+                    {Object.values(sample).map((value, i) => (
+                      <td
+                        key={i}
+                        className="px-4 py-3 whitespace-nowrap text-sm text-gray-900"
+                      >
+                        {value?.toString() || '-'}
+                      </td>
+                    ))}
+                    <td className="px-4 py-3 whitespace-nowrap text-sm">
+                      <button
+                        onClick={() => removeSample(index)}
+                        className="text-red-600 hover:text-red-900"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Info Box */}
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <h3 className="font-semibold text-blue-900 mb-2">Dados Capturados</h3>
+        <ul className="text-sm text-blue-800 grid grid-cols-2 md:grid-cols-3 gap-2">
+          <li>• ID da amostra</li>
+          <li>• Concentração do analito</li>
+          <li>• Grau de pureza</li>
+          <li>• Data e hora da coleta</li>
+          <li>• Condições de análise</li>
+          <li>• Operador responsável</li>
+        </ul>
+      </div>
+    </div>
+  );
 };
 
 export default Samples;

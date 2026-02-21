@@ -1,158 +1,172 @@
 import { useState, useEffect } from 'react';
-import { useAuth } from '../hooks/useAuth';
-import { analysisService } from '../services/api';
+import { Link } from 'react-router-dom';
+import { healthCheck } from '../services/api';
 import {
-  TrendingUp,
+  FlaskConical,
+  BarChart3,
+  GitBranch,
+  Layers,
+  FileText,
+  Activity,
   CheckCircle,
   XCircle,
-  AlertTriangle,
-  Clock,
-  FlaskConical,
-  Activity,
-  Users,
-  Wrench
+  Upload,
 } from 'lucide-react';
 
-const StatCard = ({ title, value, icon: Icon, color, subtitle }) => (
-  <div className="bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition-shadow">
-    <div className="flex items-center">
+const FeatureCard = ({ title, description, icon: Icon, to, color }) => (
+  <Link
+    to={to}
+    className="bg-white p-6 rounded-lg shadow-sm border hover:shadow-md hover:border-primary-300 transition-all"
+  >
+    <div className="flex items-start">
       <div className={`p-3 rounded-full ${color}`}>
         <Icon className="h-6 w-6 text-white" />
       </div>
       <div className="ml-4">
-        <p className="text-sm font-medium text-gray-600">{title}</p>
-        <p className="text-2xl font-semibold text-gray-900">{value}</p>
-        {subtitle && <p className="text-xs text-gray-500 mt-1">{subtitle}</p>}
+        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+        <p className="text-sm text-gray-600 mt-1">{description}</p>
       </div>
     </div>
-  </div>
+  </Link>
 );
 
 const Dashboard = () => {
-  const { user } = useAuth();
-  const [statistics, setStatistics] = useState(null);
+  const [serverStatus, setServerStatus] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchStatistics = async () => {
-      try {
-        const data = await analysisService.getStatistics();
-        setStatistics(data);
-      } catch (error) {
-        console.error('Erro ao buscar estatísticas:', error);
-        // Mock data for demonstration
-        setStatistics({
-          totalAnalyses: 0,
-          approvedAnalyses: 0,
-          rejectedAnalyses: 0,
-          pendingAnalyses: 0
-        });
-      } finally {
-        setLoading(false);
-      }
+    const checkServer = async () => {
+      const status = await healthCheck();
+      setServerStatus(status);
+      setLoading(false);
     };
-
-    fetchStatistics();
+    checkServer();
   }, []);
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="loading-spinner"></div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-6">
-      {/* Welcome Section */}
+      {/* Header */}
       <div className="bg-white shadow-sm rounded-lg p-6">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          Bem-vindo ao Himitsu LIMS, {user?.name}!
+          Himitsu - Análise de Amostragem Química
         </h1>
         <p className="text-gray-600">
-          Sistema de Gestão Laboratorial para Monitoramento da Qualidade Farmacêutica
+          Sistema para análise estatística de dados de amostragem química, oferecendo
+          ferramentas para processamento, validação e interpretação de resultados analíticos.
         </p>
       </div>
 
-      {/* Statistics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard
-          title="Total de Amostras"
-          value={statistics?.totalAnalyses || 0}
-          icon={FlaskConical}
-          color="bg-blue-500"
-          subtitle="Registradas no sistema"
-        />
-        <StatCard
-          title="Análises Aprovadas"
-          value={statistics?.approvedAnalyses || 0}
-          icon={CheckCircle}
-          color="bg-green-500"
-          subtitle="Resultados válidos"
-        />
-        <StatCard
-          title="Análises Rejeitadas"
-          value={statistics?.rejectedAnalyses || 0}
-          icon={XCircle}
-          color="bg-red-500"
-          subtitle="Não conformidades"
-        />
-        <StatCard
-          title="Em Análise"
-          value={statistics?.pendingAnalyses || 0}
-          icon={Clock}
-          color="bg-yellow-500"
-          subtitle="Aguardando resultados"
-        />
-      </div>
-
-      {/* Quick Actions */}
-      <div className="bg-white shadow-sm rounded-lg p-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Ações Rápidas</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors cursor-pointer">
-            <div className="flex items-center">
-              <FlaskConical className="h-8 w-8 text-primary-600 mr-3" />
-              <div>
-                <h3 className="font-medium text-gray-900">Nova Amostra</h3>
-                <p className="text-sm text-gray-600">Registrar nova amostra</p>
-              </div>
-            </div>
+      {/* Server Status */}
+      <div className="bg-white shadow-sm rounded-lg p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center">
+            <span className="text-sm font-medium text-gray-700 mr-3">
+              Status do Servidor R/Plumber:
+            </span>
+            {loading ? (
+              <span className="text-gray-500">Verificando...</span>
+            ) : serverStatus?.status === 'ok' ? (
+              <span className="flex items-center text-green-600">
+                <CheckCircle className="w-4 h-4 mr-1" />
+                Conectado
+              </span>
+            ) : (
+              <span className="flex items-center text-red-600">
+                <XCircle className="w-4 h-4 mr-1" />
+                Desconectado
+              </span>
+            )}
           </div>
-          <div className="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors cursor-pointer">
-            <div className="flex items-center">
-              <Activity className="h-8 w-8 text-primary-600 mr-3" />
-              <div>
-                <h3 className="font-medium text-gray-900">Nova Análise</h3>
-                <p className="text-sm text-gray-600">Iniciar análise química</p>
-              </div>
-            </div>
-          </div>
-          <div className="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors cursor-pointer">
-            <div className="flex items-center">
-              <TrendingUp className="h-8 w-8 text-primary-600 mr-3" />
-              <div>
-                <h3 className="font-medium text-gray-900">Relatórios</h3>
-                <p className="text-sm text-gray-600">Gerar relatórios</p>
-              </div>
-            </div>
-          </div>
+          {serverStatus?.version && (
+            <span className="text-xs text-gray-500">v{serverStatus.version}</span>
+          )}
         </div>
       </div>
 
-      {/* Recent Activity */}
-      <div className="bg-white shadow-sm rounded-lg p-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Atividade Recente</h2>
-        <div className="space-y-3">
-          <div className="flex items-center p-3 bg-gray-50 rounded-lg">
-            <AlertTriangle className="h-5 w-5 text-yellow-500 mr-3" />
-            <div className="flex-1">
-              <p className="text-sm font-medium text-gray-900">Sistema inicializado</p>
-              <p className="text-xs text-gray-600">Bem-vindo ao Himitsu LIMS</p>
-            </div>
-            <span className="text-xs text-gray-500">Agora</span>
-          </div>
+      {/* Workflow */}
+      <div className="bg-gradient-to-r from-primary-50 to-blue-50 rounded-lg p-6 border border-primary-100">
+        <h2 className="text-lg font-semibold text-gray-900 mb-3">
+          Fluxo de Trabalho Recomendado
+        </h2>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="bg-white px-3 py-1 rounded-full border">1. Amostragem</span>
+          <span className="text-gray-400">→</span>
+          <span className="bg-white px-3 py-1 rounded-full border">2. Dixon</span>
+          <span className="text-gray-400">→</span>
+          <span className="bg-white px-3 py-1 rounded-full border">3. Descritiva</span>
+          <span className="text-gray-400">→</span>
+          <span className="bg-white px-3 py-1 rounded-full border">4. SVD/PCA</span>
+          <span className="text-gray-400">→</span>
+          <span className="bg-white px-3 py-1 rounded-full border">5. Relatório</span>
+        </div>
+      </div>
+
+      {/* Features Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <FeatureCard
+          title="Amostragem Simples"
+          description="Importação e organização de dados de amostras químicas"
+          icon={Upload}
+          to="/samples"
+          color="bg-blue-500"
+        />
+        <FeatureCard
+          title="Teste de Dixon"
+          description="Identificação de outliers em conjuntos de dados analíticos"
+          icon={FlaskConical}
+          to="/dixon"
+          color="bg-purple-500"
+        />
+        <FeatureCard
+          title="Estatística Descritiva"
+          description="Análise exploratória completa dos dados químicos"
+          icon={BarChart3}
+          to="/descriptive"
+          color="bg-green-500"
+        />
+        <FeatureCard
+          title="SVD - Concentração"
+          description="Análise multivariada para dados de concentração"
+          icon={Layers}
+          to="/svd-concentration"
+          color="bg-orange-500"
+        />
+        <FeatureCard
+          title="SVD - Pureza"
+          description="Análise de perfis de pureza e impurezas"
+          icon={GitBranch}
+          to="/svd-purity"
+          color="bg-pink-500"
+        />
+        <FeatureCard
+          title="PCA"
+          description="Análise de Componentes Principais para visualização"
+          icon={Activity}
+          to="/pca"
+          color="bg-teal-500"
+        />
+        <FeatureCard
+          title="Relatórios"
+          description="Geração de relatórios completos das análises"
+          icon={FileText}
+          to="/reports"
+          color="bg-gray-500"
+        />
+      </div>
+
+      {/* Quick Info */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-white p-4 rounded-lg shadow-sm border">
+          <h3 className="font-semibold text-gray-900 mb-2">Formatos Aceitos</h3>
+          <p className="text-sm text-gray-600">CSV, Excel (XLSX), TXT</p>
+        </div>
+        <div className="bg-white p-4 rounded-lg shadow-sm border">
+          <h3 className="font-semibold text-gray-900 mb-2">Níveis de Confiança</h3>
+          <p className="text-sm text-gray-600">90%, 95%, 99%</p>
+        </div>
+        <div className="bg-white p-4 rounded-lg shadow-sm border">
+          <h3 className="font-semibold text-gray-900 mb-2">Backend</h3>
+          <p className="text-sm text-gray-600">R 4.0+ com Plumber API</p>
         </div>
       </div>
     </div>

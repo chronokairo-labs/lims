@@ -1,7 +1,7 @@
 {
   "name": "himitsu-client",
   "version": "1.0.0",
-  "description": "Frontend do sistema farmacêutico",
+  "description": "Frontend do sistema de análise química",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,19 +1,14 @@
 {
-  "name": "himitsu-pharma-system",
+  "name": "himitsu-chemical-analysis",
   "version": "1.0.0",
-  "description": "Sistema Inteligente para Monitoramento da Qualidade de Insumos e Produtos Farmacêuticos",
-  "main": "server/index.js",
+  "description": "Sistema de Análise de Amostragem Química - MVP",
+  "main": "index.js",
   "scripts": {
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "cd server && npm run dev",
-    "client": "cd client && npm start",
+    "client": "cd client && npm run dev",
     "build": "cd client && npm run build",
-    "install-all": "npm install && cd server && npm install && cd ../client && npm install"
+    "install-client": "cd client && npm install"
   },
-  "keywords": ["pharmaceutical", "quality", "monitoring", "react", "nodejs"],
+  "keywords": ["chemical", "analysis", "statistics", "react", "R", "plumber"],
   "author": "Luan Nery",
-  "license": "MIT",
-  "devDependencies": {
-    "concurrently": "^8.2.2"
-  }
+  "license": "MIT"
 }
