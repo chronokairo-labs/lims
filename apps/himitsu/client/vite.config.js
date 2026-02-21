@@ -6,6 +6,7 @@ export default defineConfig({
   base: './', // Importante para Electron carregar arquivos corretamente
   server: {
     port: 5173,
+    strictPort: true, // Força usar a porta especificada
   },
   build: {
     outDir: 'dist',
