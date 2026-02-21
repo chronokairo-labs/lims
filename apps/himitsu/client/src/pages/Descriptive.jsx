@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { analysisService } from '../services/api';
+import { useFormulaPanel } from '../hooks/useFormulaPanel';
 import {
   BarChart3,
   Play,
@@ -7,16 +8,19 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
+  BookOpen,
+  Beaker,
+  Info,
 } from 'lucide-react';
 
-const StatCard = ({ title, value, subtitle, icon: Icon, color = 'blue' }) => (
-  <div className={`bg-${color}-50 rounded-lg p-4 border border-${color}-200`}>
+const StatCard = ({ title, value, subtitle, icon: Icon }) => (
+  <div className="p-4 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-light)]">
     <div className="flex items-center justify-between">
-      <span className="text-sm font-medium text-gray-600">{title}</span>
-      {Icon && <Icon className={`w-4 h-4 text-${color}-500`} />}
+      <span className="text-xs font-medium text-[var(--text-tertiary)] uppercase tracking-wider">{title}</span>
+      {Icon && <Icon className="w-4 h-4 text-[var(--color-gold)]" />}
     </div>
-    <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
-    {subtitle && <p className="text-xs text-gray-500 mt-1">{subtitle}</p>}
+    <p className="text-2xl font-bold lab-number text-[var(--text-accent)] mt-1">{value}</p>
+    {subtitle && <p className="text-xs text-[var(--text-tertiary)] mt-1">{subtitle}</p>}
   </div>
 );
 
@@ -25,6 +29,7 @@ const Descriptive = () => {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const { openPanel } = useFormulaPanel();
 
   const parseValues = (input) => {
     return input
@@ -66,6 +71,71 @@ const Descriptive = () => {
     setValues('98.5, 99.1, 98.8, 99.3, 98.6, 99.0, 98.9, 99.2, 98.7, 99.4, 98.4, 99.1');
   };
 
+  const showFormulas = () => {
+    if (!result) return;
+
+    const mean = result.central?.mean;
+    const stdDev = result.dispersion?.std_dev;
+    const variance = result.dispersion?.variance;
+    const n = result.n;
+
+    const formulas = [
+      {
+        label: 'Média Aritmética',
+        latex: '\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i',
+        values: `\\bar{x} = \\frac{\\sum x_i}{${n}}`,
+        result: mean
+      },
+      {
+        label: 'Desvio Padrão',
+        latex: 's = \\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2}',
+        values: `s = \\sqrt{\\frac{\\sum(x_i - ${mean})^2}{${n - 1}}}`,
+        result: stdDev
+      },
+      {
+        label: 'Variância',
+        latex: '\\sigma^2 = s^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2',
+        result: variance
+      },
+      {
+        label: 'Coeficiente de Variação',
+        latex: 'CV = \\frac{s}{\\bar{x}} \\times 100\\%',
+        values: `CV = \\frac{${stdDev}}{${mean}} \\times 100\\%`,
+        result: `${result.dispersion?.cv_percent?.toFixed(2)}%`
+      },
+      {
+        label: 'Erro Padrão',
+        latex: 'SE = \\frac{s}{\\sqrt{n}}',
+        values: `SE = \\frac{${stdDev}}{\\sqrt{${n}}}`,
+        result: result.dispersion?.standard_error
+      },
+      {
+        label: 'Intervalo de Confiança (95%)',
+        latex: 'CI_{95\\%} = \\bar{x} \\pm 1.96 \\cdot SE',
+        values: `CI_{95\\%} = ${mean} \\pm 1.96 \\cdot ${result.dispersion?.standard_error}`,
+        result: `[${result.confidence?.ci_95_lower}, ${result.confidence?.ci_95_upper}]`
+      },
+      {
+        label: 'Assimetria (Skewness)',
+        latex: '\\gamma_1 = \\frac{\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^3}{s^3}',
+        result: result.distribution?.skewness
+      },
+      {
+        label: 'Curtose (Kurtosis)',
+        latex: '\\gamma_2 = \\frac{\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^4}{s^4} - 3',
+        result: result.distribution?.kurtosis
+      },
+      {
+        label: 'Intervalo Interquartil',
+        latex: 'IQR = Q_3 - Q_1',
+        values: `IQR = ${result.distribution?.q3} - ${result.distribution?.q1}`,
+        result: result.dispersion?.iqr
+      }
+    ];
+
+    openPanel('Estatística Descritiva', formulas);
+  };
+
   const getSkewnessInterpretation = (skew) => {
     if (skew < -0.5) return { text: 'Assimetria negativa', icon: TrendingDown };
     if (skew > 0.5) return { text: 'Assimetria positiva', icon: TrendingUp };
@@ -81,18 +151,27 @@ const Descriptive = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Estatística Descritiva</h1>
-        <p className="text-gray-600">
-          Análise exploratória completa dos dados químicos
-        </p>
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 rounded-xl bg-[var(--color-purple)] flex items-center justify-center">
+          <BarChart3 className="w-5 h-5 text-white" />
+        </div>
+        <div>
+          <h1 className="text-xl font-bold text-[var(--text-primary)]">Estatística Descritiva</h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Análise exploratória completa dos dados químicos
+          </p>
+        </div>
       </div>
 
       {/* Input Section */}
-      <div className="bg-white shadow-sm rounded-lg border p-6">
-        <div className="space-y-4">
+      <div className="lab-card">
+        <div className="lab-card-header flex items-center gap-2">
+          <Beaker className="w-4 h-4 text-[var(--color-gold)]" />
+          Entrada de Dados
+        </div>
+        <div className="lab-card-body space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="lab-label">
               Valores (separados por vírgula, ponto-e-vírgula ou nova linha)
             </label>
             <textarea
@@ -100,21 +179,21 @@ const Descriptive = () => {
               onChange={(e) => setValues(e.target.value)}
               rows={4}
               placeholder="Ex: 98.5, 99.1, 98.8, 99.3, 98.6, 99.0, 98.9, 99.2"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+              className="lab-textarea"
             />
           </div>
 
           <div className="flex gap-2">
             <button
               onClick={loadSampleData}
-              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200"
+              className="lab-btn-secondary"
             >
               Dados de Exemplo
             </button>
             <button
               onClick={handleAnalyze}
               disabled={loading || !values.trim()}
-              className="flex-1 inline-flex items-center justify-center px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 disabled:opacity-50"
+              className="lab-btn-primary flex-1"
             >
               {loading ? (
                 <span className="loading-spinner mr-2"></span>
@@ -129,147 +208,125 @@ const Descriptive = () => {
 
       {/* Error */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center">
-          <AlertTriangle className="w-5 h-5 text-red-500 mr-2" />
-          <span className="text-red-700">{error}</span>
+        <div className="lab-alert-error flex items-center gap-2">
+          <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+          <span>{error}</span>
         </div>
       )}
 
       {/* Results */}
       {result && (
         <div className="space-y-6">
+          {/* Header with Formula Button */}
+          <div className="flex items-center justify-between">
+            <h2 className="lab-section-title">Resultados da Análise</h2>
+            <button
+              onClick={showFormulas}
+              className="lab-btn-accent flex items-center gap-2 text-sm"
+            >
+              <BookOpen className="w-4 h-4" />
+              Ver Fórmulas
+            </button>
+          </div>
+
           {/* Central Tendency */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">Tendência Central</h3>
-            </div>
-            <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="lab-card">
+            <div className="lab-card-header">Tendência Central</div>
+            <div className="lab-card-body grid grid-cols-1 md:grid-cols-3 gap-4">
               <StatCard
                 title="Média Aritmética"
                 value={result.central?.mean}
                 subtitle="Valor médio dos dados"
-                color="blue"
               />
               <StatCard
                 title="Mediana"
                 value={result.central?.median}
                 subtitle="Valor central (Q2)"
-                color="green"
               />
               <StatCard
                 title="Moda"
                 value={result.central?.mode || 'N/A'}
                 subtitle="Valor mais frequente"
-                color="purple"
               />
             </div>
           </div>
 
           {/* Dispersion */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">Dispersão</h3>
-            </div>
-            <div className="p-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="lab-card">
+            <div className="lab-card-header">Dispersão</div>
+            <div className="lab-card-body grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               <StatCard
                 title="Desvio Padrão"
                 value={result.dispersion?.std_dev}
-                color="orange"
               />
               <StatCard
                 title="Variância"
                 value={result.dispersion?.variance}
-                color="orange"
               />
               <StatCard
                 title="CV (%)"
                 value={result.dispersion?.cv_percent ? `${result.dispersion.cv_percent.toFixed(2)}%` : 'N/A'}
                 subtitle="Coef. de Variação"
-                color="yellow"
               />
               <StatCard
                 title="Amplitude"
                 value={result.dispersion?.range}
                 subtitle="Max - Min"
-                color="red"
               />
               <StatCard
                 title="IQR"
                 value={result.dispersion?.iqr}
                 subtitle="Intervalo Interquartil"
-                color="pink"
               />
               <StatCard
                 title="Erro Padrão"
                 value={result.dispersion?.standard_error}
-                color="gray"
               />
             </div>
           </div>
 
           {/* Distribution */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">Distribuição</h3>
-            </div>
-            <div className="p-4 space-y-4">
+          <div className="lab-card">
+            <div className="lab-card-header">Distribuição</div>
+            <div className="lab-card-body space-y-4">
               {/* Min/Max and Quartiles */}
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <StatCard
-                  title="Mínimo"
-                  value={result.distribution?.min}
-                  color="blue"
-                />
-                <StatCard
-                  title="Q1 (25%)"
-                  value={result.distribution?.q1}
-                  color="teal"
-                />
-                <StatCard
-                  title="Q2 (50%)"
-                  value={result.distribution?.q2}
-                  subtitle="Mediana"
-                  color="green"
-                />
-                <StatCard
-                  title="Q3 (75%)"
-                  value={result.distribution?.q3}
-                  color="teal"
-                />
-                <StatCard
-                  title="Máximo"
-                  value={result.distribution?.max}
-                  color="blue"
-                />
+                <StatCard title="Mínimo" value={result.distribution?.min} />
+                <StatCard title="Q1 (25%)" value={result.distribution?.q1} />
+                <StatCard title="Q2 (50%)" value={result.distribution?.q2} subtitle="Mediana" />
+                <StatCard title="Q3 (75%)" value={result.distribution?.q3} />
+                <StatCard title="Máximo" value={result.distribution?.max} />
               </div>
+
+              <div className="lab-divider-gold" />
 
               {/* Skewness and Kurtosis */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-gray-50 rounded-lg p-4 border">
+                <div className="p-4 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-light)]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-gray-600">
+                    <span className="text-xs font-medium text-[var(--text-tertiary)] uppercase">
                       Assimetria (Skewness)
                     </span>
                     {(() => {
                       const { icon: Icon } = getSkewnessInterpretation(result.distribution?.skewness || 0);
-                      return <Icon className="w-4 h-4 text-gray-500" />;
+                      return <Icon className="w-4 h-4 text-[var(--color-gold)]" />;
                     })()}
                   </div>
-                  <p className="text-2xl font-bold text-gray-900">
+                  <p className="text-2xl font-bold lab-number text-[var(--text-accent)]">
                     {result.distribution?.skewness}
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-xs text-[var(--text-tertiary)] mt-1">
                     {result.interpretation?.skewness || getSkewnessInterpretation(result.distribution?.skewness || 0).text}
                   </p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-4 border">
-                  <span className="text-sm font-medium text-gray-600">
+                <div className="p-4 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-light)]">
+                  <span className="text-xs font-medium text-[var(--text-tertiary)] uppercase">
                     Curtose (Kurtosis)
                   </span>
-                  <p className="text-2xl font-bold text-gray-900 mt-2">
+                  <p className="text-2xl font-bold lab-number text-[var(--text-accent)] mt-2">
                     {result.distribution?.kurtosis}
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-xs text-[var(--text-tertiary)] mt-1">
                     {result.interpretation?.kurtosis || getKurtosisInterpretation(result.distribution?.kurtosis || 3)}
                   </p>
                 </div>
@@ -278,31 +335,26 @@ const Descriptive = () => {
           </div>
 
           {/* Confidence Interval */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">Intervalo de Confiança (95%)</h3>
-            </div>
-            <div className="p-4">
+          <div className="lab-card">
+            <div className="lab-card-header">Intervalo de Confiança (95%)</div>
+            <div className="lab-card-body">
               <div className="flex items-center justify-center space-x-4">
-                <span className="text-lg font-semibold text-blue-600">
+                <span className="text-lg font-semibold lab-number text-[var(--color-purple)]">
                   {result.confidence?.ci_95_lower}
                 </span>
-                <div className="flex-1 max-w-md h-2 bg-blue-100 rounded-full relative">
+                <div className="flex-1 max-w-md h-2 bg-[var(--bg-secondary)] rounded-full relative">
+                  <div className="absolute h-full bg-[var(--color-purple)]/30 rounded-full w-full" />
                   <div
-                    className="absolute h-full bg-blue-500 rounded-full"
-                    style={{ left: '0%', right: '0%' }}
-                  />
-                  <div
-                    className="absolute w-3 h-3 bg-green-500 rounded-full top-1/2 -translate-y-1/2"
+                    className="absolute w-3 h-3 bg-[var(--color-gold)] rounded-full top-1/2 -translate-y-1/2"
                     style={{ left: '50%', transform: 'translate(-50%, -50%)' }}
                     title={`Média: ${result.central?.mean}`}
                   />
                 </div>
-                <span className="text-lg font-semibold text-blue-600">
+                <span className="text-lg font-semibold lab-number text-[var(--color-purple)]">
                   {result.confidence?.ci_95_upper}
                 </span>
               </div>
-              <p className="text-center text-sm text-gray-500 mt-2">
+              <p className="text-center text-sm text-[var(--text-tertiary)] mt-2">
                 A média populacional está entre {result.confidence?.ci_95_lower} e{' '}
                 {result.confidence?.ci_95_upper} com 95% de confiança
               </p>
@@ -310,12 +362,12 @@ const Descriptive = () => {
           </div>
 
           {/* Sample Size Info */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <div className="lab-alert-info">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-blue-900">
-                Número de observações: <strong>{result.n}</strong>
+              <span className="text-sm font-medium">
+                Número de observações: <strong className="lab-number">{result.n}</strong>
               </span>
-              <span className="text-xs text-blue-600">
+              <span className="text-xs text-[var(--text-tertiary)]">
                 Dados processados com sucesso
               </span>
             </div>
@@ -324,32 +376,37 @@ const Descriptive = () => {
       )}
 
       {/* Info Box */}
-      <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-        <h3 className="font-semibold text-gray-900 mb-2">Métricas Calculadas</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
+      <div className="lab-alert-info">
+        <div className="flex items-start gap-3">
+          <Info className="w-5 h-5 text-[var(--color-purple)] flex-shrink-0 mt-0.5" />
           <div>
-            <strong>Tendência Central:</strong>
-            <ul className="list-disc list-inside mt-1">
-              <li>Média aritmética</li>
-              <li>Mediana</li>
-              <li>Moda</li>
-            </ul>
-          </div>
-          <div>
-            <strong>Dispersão:</strong>
-            <ul className="list-disc list-inside mt-1">
-              <li>Desvio padrão e variância</li>
-              <li>Coeficiente de variação</li>
-              <li>Amplitude e IQR</li>
-            </ul>
-          </div>
-          <div>
-            <strong>Distribuição:</strong>
-            <ul className="list-disc list-inside mt-1">
-              <li>Quartis (Q1, Q2, Q3)</li>
-              <li>Assimetria (Skewness)</li>
-              <li>Curtose (Kurtosis)</li>
-            </ul>
+            <h3 className="font-semibold text-[var(--text-primary)] mb-2">Métricas Calculadas</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[var(--text-secondary)]">
+              <div>
+                <strong>Tendência Central:</strong>
+                <ul className="list-disc list-inside mt-1">
+                  <li>Média aritmética</li>
+                  <li>Mediana</li>
+                  <li>Moda</li>
+                </ul>
+              </div>
+              <div>
+                <strong>Dispersão:</strong>
+                <ul className="list-disc list-inside mt-1">
+                  <li>Desvio padrão e variância</li>
+                  <li>Coeficiente de variação</li>
+                  <li>Amplitude e IQR</li>
+                </ul>
+              </div>
+              <div>
+                <strong>Distribuição:</strong>
+                <ul className="list-disc list-inside mt-1">
+                  <li>Quartis (Q1, Q2, Q3)</li>
+                  <li>Assimetria (Skewness)</li>
+                  <li>Curtose (Kurtosis)</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>

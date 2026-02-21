@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { analysisService } from '../services/api';
-import { Activity, Play, AlertTriangle, Info } from 'lucide-react';
+import { useFormulaPanel } from '../hooks/useFormulaPanel';
+import { Activity, Play, AlertTriangle, Info, Beaker, BookOpen } from 'lucide-react';
 
 const PCA = () => {
   const [matrixInput, setMatrixInput] = useState('');
@@ -9,6 +10,7 @@ const PCA = () => {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const { openPanel } = useFormulaPanel();
 
   const parseMatrix = (input) => {
     const rows = input.trim().split('\n');
@@ -74,80 +76,114 @@ const PCA = () => {
 86.0, 11.9, 2.3, 99.2`);
   };
 
+  const showFormulas = () => {
+    if (!result) return;
+
+    const formulas = [
+      {
+        label: 'Matriz de Covariância',
+        latex: 'C = \\frac{1}{n-1} X^T X',
+      },
+      {
+        label: 'Decomposição Espectral',
+        latex: 'C = V \\Lambda V^T',
+      },
+      {
+        label: 'Autovalores (Eigenvalues)',
+        latex: '\\lambda_1 \\geq \\lambda_2 \\geq \\cdots \\geq \\lambda_p',
+        values: result.eigenvalues?.map((v, i) => `\\lambda_${i+1}=${v}`).join(', ')
+      },
+      {
+        label: 'Variância Explicada',
+        latex: '\\text{var}_k = \\frac{\\lambda_k}{\\sum_{i=1}^{p} \\lambda_i} \\times 100\\%',
+        result: result.variance_explained?.[0] ? `${result.variance_explained[0]}%` : undefined
+      },
+      {
+        label: 'Critério de Kaiser',
+        latex: '\\text{Reter componentes com } \\lambda \\geq 1',
+        result: `${result.interpretation?.kaiser_criterion || '-'} componentes`
+      },
+      {
+        label: 'Scores (projeção)',
+        latex: 'T = X \\cdot V',
+      },
+      {
+        label: 'Contribuição das Variáveis',
+        latex: 'contrib_{ij} = \\frac{v_{ij}^2 \\cdot \\lambda_j}{\\sum_k v_{ik}^2 \\cdot \\lambda_k}',
+      }
+    ];
+
+    openPanel('PCA - Componentes Principais', formulas);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          PCA - Análise de Componentes Principais
-        </h1>
-        <p className="text-gray-600">
-          Redução de dimensionalidade e visualização de dados multivariados
-        </p>
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 rounded-xl bg-[var(--color-purple)] flex items-center justify-center">
+          <Activity className="w-5 h-5 text-white" />
+        </div>
+        <div>
+          <h1 className="text-xl font-bold text-[var(--text-primary)]">PCA - Análise de Componentes Principais</h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Redução de dimensionalidade e visualização de dados multivariados
+          </p>
+        </div>
       </div>
 
       {/* Input Section */}
-      <div className="bg-white shadow-sm rounded-lg border p-6">
-        <div className="space-y-4">
+      <div className="lab-card">
+        <div className="lab-card-header flex items-center gap-2">
+          <Beaker className="w-4 h-4 text-[var(--color-gold)]" />
+          Matriz de Dados
+        </div>
+        <div className="lab-card-body space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Matriz de Dados (linhas = amostras, colunas = variáveis)
-            </label>
+            <label className="lab-label">Linhas = amostras, Colunas = variáveis</label>
             <textarea
               value={matrixInput}
               onChange={(e) => setMatrixInput(e.target.value)}
               rows={8}
               placeholder="Cada linha é uma amostra, colunas são diferentes variáveis&#10;Ex:&#10;85.2, 12.5, 2.3, 98.5&#10;86.1, 11.8, 2.1, 99.1&#10;84.8, 13.2, 2.0, 98.2"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500 font-mono text-sm"
+              className="lab-textarea font-mono text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Número de Componentes (opcional)
-              </label>
+              <label className="lab-label">Número de Componentes (opcional)</label>
               <input
                 type="number"
                 min="1"
                 value={nComponents}
                 onChange={(e) => setNComponents(e.target.value)}
                 placeholder="Auto (Kaiser)"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+                className="lab-input"
               />
             </div>
             <div className="flex items-end">
-              <label className="flex items-center">
+              <label className="flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={scale}
                   onChange={(e) => setScale(e.target.checked)}
-                  className="mr-2 h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
+                  className="mr-2 h-4 w-4 rounded border-[var(--border-light)] text-[var(--color-purple)] focus:ring-[var(--color-purple)]"
                 />
-                <span className="text-sm text-gray-700">
-                  Escalar dados (padronização)
-                </span>
+                <span className="text-sm text-[var(--text-secondary)]">Escalar dados (padronização)</span>
               </label>
             </div>
           </div>
 
           <div className="flex gap-2">
-            <button
-              onClick={loadSampleData}
-              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200"
-            >
+            <button onClick={loadSampleData} className="lab-btn-secondary">
               Dados de Exemplo
             </button>
             <button
               onClick={handleAnalyze}
               disabled={loading || !matrixInput.trim()}
-              className="flex-1 inline-flex items-center justify-center px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 disabled:opacity-50"
+              className="lab-btn-primary flex-1"
             >
-              {loading ? (
-                <span className="loading-spinner mr-2"></span>
-              ) : (
-                <Activity className="w-4 h-4 mr-2" />
-              )}
+              {loading ? <span className="loading-spinner mr-2"></span> : <Activity className="w-4 h-4 mr-2" />}
               Executar PCA
             </button>
           </div>
@@ -156,9 +192,9 @@ const PCA = () => {
 
       {/* Error */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center">
-          <AlertTriangle className="w-5 h-5 text-red-500 mr-2" />
-          <span className="text-red-700">{error}</span>
+        <div className="lab-alert-error flex items-center gap-2">
+          <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+          <span>{error}</span>
         </div>
       )}
 
@@ -166,85 +202,68 @@ const PCA = () => {
       {result && (
         <div className="space-y-6">
           {/* Summary */}
-          <div className="bg-teal-50 border border-teal-200 rounded-lg p-6">
-            <h3 className="font-semibold text-teal-900 mb-4">Resumo da Análise</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+          <div className="lab-card border-teal-500">
+            <div className="px-5 py-4 bg-teal-50 dark:bg-teal-900/20 flex items-center justify-between">
+              <h3 className="font-semibold text-[var(--text-primary)]">Resumo da Análise</h3>
+              <button onClick={showFormulas} className="lab-btn-accent flex items-center gap-2 text-sm">
+                <BookOpen className="w-4 h-4" />
+                Ver Fórmulas
+              </button>
+            </div>
+            <div className="p-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <p className="text-3xl font-bold text-gray-900">
-                  {result.n_samples}
-                </p>
-                <p className="text-sm text-gray-600">Amostras</p>
+                <p className="text-2xl font-bold lab-number text-[var(--text-accent)]">{result.n_samples}</p>
+                <p className="text-xs text-[var(--text-tertiary)] uppercase">Amostras</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-gray-900">
-                  {result.n_variables}
-                </p>
-                <p className="text-sm text-gray-600">Variáveis</p>
+                <p className="text-2xl font-bold lab-number text-[var(--text-accent)]">{result.n_variables}</p>
+                <p className="text-xs text-[var(--text-tertiary)] uppercase">Variáveis</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-teal-600">
-                  {result.n_components}
-                </p>
-                <p className="text-sm text-gray-600">Componentes</p>
+                <p className="text-2xl font-bold lab-number text-teal-600">{result.n_components}</p>
+                <p className="text-xs text-[var(--text-tertiary)] uppercase">Componentes</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-blue-600">
-                  {result.interpretation?.kaiser_criterion || '-'}
-                </p>
-                <p className="text-sm text-gray-600">Kaiser (λ≥1)</p>
+                <p className="text-2xl font-bold lab-number text-[var(--color-purple)]">{result.interpretation?.kaiser_criterion || '-'}</p>
+                <p className="text-xs text-[var(--text-tertiary)] uppercase">Kaiser (λ≥1)</p>
               </div>
             </div>
           </div>
 
           {/* Scree Plot Data */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">
-                Variância Explicada (Scree Plot)
-              </h3>
-            </div>
-            <div className="p-4">
-              <div className="space-y-3">
-                {result.variance_explained?.map((variance, index) => (
-                  <div key={index} className="flex items-center">
-                    <span className="w-20 text-sm text-gray-600">PC{index + 1}</span>
-                    <div className="flex-1 bg-gray-100 rounded-full h-6 mr-4 relative">
-                      <div
-                        className="bg-teal-500 h-6 rounded-full"
-                        style={{ width: `${variance}%` }}
-                      />
-                      <div
-                        className="absolute top-0 h-6 border-r-2 border-teal-800"
-                        style={{ left: `${result.cumulative_variance?.[index] || 0}%` }}
-                        title={`Acumulado: ${result.cumulative_variance?.[index]}%`}
-                      />
-                    </div>
-                    <span className="w-16 text-sm font-medium text-right">
-                      {variance}%
-                    </span>
-                    <span className="w-20 text-sm text-gray-500 text-right">
-                      Σ {result.cumulative_variance?.[index]}%
-                    </span>
+          <div className="lab-card">
+            <div className="lab-card-header">Variância Explicada (Scree Plot)</div>
+            <div className="lab-card-body space-y-3">
+              {result.variance_explained?.map((variance, index) => (
+                <div key={index} className="flex items-center">
+                  <span className="w-20 text-sm text-[var(--text-secondary)]">PC{index + 1}</span>
+                  <div className="flex-1 bg-[var(--bg-secondary)] rounded-full h-6 mr-4 relative">
+                    <div className="bg-teal-500 h-6 rounded-full" style={{ width: `${variance}%` }} />
+                    <div
+                      className="absolute top-0 h-6 border-r-2 border-teal-800"
+                      style={{ left: `${result.cumulative_variance?.[index] || 0}%` }}
+                      title={`Acumulado: ${result.cumulative_variance?.[index]}%`}
+                    />
                   </div>
-                ))}
-              </div>
+                  <span className="w-16 text-sm font-medium lab-number text-right">{variance}%</span>
+                  <span className="w-20 text-sm text-[var(--text-tertiary)] text-right">Σ {result.cumulative_variance?.[index]}%</span>
+                </div>
+              ))}
             </div>
           </div>
 
           {/* Eigenvalues */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">Autovalores (Eigenvalues)</h3>
-            </div>
-            <div className="p-4">
+          <div className="lab-card">
+            <div className="lab-card-header">Autovalores (Eigenvalues)</div>
+            <div className="lab-card-body">
               <div className="flex flex-wrap gap-2">
                 {result.eigenvalues?.map((ev, index) => (
                   <span
                     key={index}
-                    className={`px-3 py-1 rounded-full text-sm ${
+                    className={`px-3 py-1 rounded-full text-sm font-mono ${
                       ev >= 1
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-gray-100 text-gray-600'
+                        ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
+                        : 'bg-[var(--bg-hover)] text-[var(--text-secondary)]'
                     }`}
                   >
                     λ{index + 1} = {ev}
@@ -252,44 +271,31 @@ const PCA = () => {
                   </span>
                 ))}
               </div>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-[var(--text-tertiary)] mt-2">
                 Critério de Kaiser: componentes com λ ≥ 1 são considerados significativos
               </p>
             </div>
           </div>
 
           {/* Scores */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">
-                Scores (Coordenadas das Amostras)
-              </h3>
-            </div>
-            <div className="p-4 overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 text-sm">
+          <div className="lab-card">
+            <div className="lab-card-header">Scores (Coordenadas das Amostras)</div>
+            <div className="lab-card-body overflow-x-auto">
+              <table className="min-w-full divide-y divide-[var(--border-light)] text-sm">
                 <thead>
                   <tr>
-                    <th className="px-3 py-2 text-left text-xs font-medium text-gray-500">
-                      Amostra
-                    </th>
+                    <th className="px-3 py-2 text-left text-xs font-medium text-[var(--text-tertiary)] uppercase">Amostra</th>
                     {result.scores?.[0]?.map((_, i) => (
-                      <th
-                        key={i}
-                        className="px-3 py-2 text-left text-xs font-medium text-gray-500"
-                      >
-                        PC{i + 1}
-                      </th>
+                      <th key={i} className="px-3 py-2 text-left text-xs font-medium text-[var(--text-tertiary)] uppercase">PC{i + 1}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-[var(--border-light)]">
                   {result.scores?.map((row, i) => (
-                    <tr key={i} className="hover:bg-gray-50">
-                      <td className="px-3 py-2 font-medium">{i + 1}</td>
+                    <tr key={i} className="hover:bg-[var(--bg-hover)]">
+                      <td className="px-3 py-2 font-medium text-[var(--text-primary)]">{i + 1}</td>
                       {row.map((val, j) => (
-                        <td key={j} className="px-3 py-2">
-                          {val}
-                        </td>
+                        <td key={j} className="px-3 py-2 lab-number text-[var(--text-secondary)]">{val}</td>
                       ))}
                     </tr>
                   ))}
@@ -299,42 +305,24 @@ const PCA = () => {
           </div>
 
           {/* Loadings */}
-          <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-            <div className="p-4 border-b bg-gray-50">
-              <h3 className="font-semibold text-gray-900">
-                Loadings (Peso das Variáveis)
-              </h3>
-            </div>
-            <div className="p-4 overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 text-sm">
+          <div className="lab-card">
+            <div className="lab-card-header">Loadings (Peso das Variáveis)</div>
+            <div className="lab-card-body overflow-x-auto">
+              <table className="min-w-full divide-y divide-[var(--border-light)] text-sm">
                 <thead>
                   <tr>
-                    <th className="px-3 py-2 text-left text-xs font-medium text-gray-500">
-                      Componente
-                    </th>
+                    <th className="px-3 py-2 text-left text-xs font-medium text-[var(--text-tertiary)] uppercase">Componente</th>
                     {result.loadings?.[0]?.map((_, i) => (
-                      <th
-                        key={i}
-                        className="px-3 py-2 text-left text-xs font-medium text-gray-500"
-                      >
-                        Var {i + 1}
-                      </th>
+                      <th key={i} className="px-3 py-2 text-left text-xs font-medium text-[var(--text-tertiary)] uppercase">Var {i + 1}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-[var(--border-light)]">
                   {result.loadings?.map((row, i) => (
-                    <tr key={i} className="hover:bg-gray-50">
-                      <td className="px-3 py-2 font-medium">PC{i + 1}</td>
+                    <tr key={i} className="hover:bg-[var(--bg-hover)]">
+                      <td className="px-3 py-2 font-medium text-[var(--text-primary)]">PC{i + 1}</td>
                       {row.map((val, j) => (
-                        <td
-                          key={j}
-                          className={`px-3 py-2 ${
-                            Math.abs(val) > 0.5
-                              ? 'font-semibold text-teal-600'
-                              : ''
-                          }`}
-                        >
+                        <td key={j} className={`px-3 py-2 lab-number ${Math.abs(val) > 0.5 ? 'font-semibold text-teal-600' : 'text-[var(--text-secondary)]'}`}>
                           {val}
                         </td>
                       ))}
@@ -347,40 +335,24 @@ const PCA = () => {
 
           {/* Variable Contributions */}
           {result.variable_contributions && (
-            <div className="bg-white shadow-sm rounded-lg border overflow-hidden">
-              <div className="p-4 border-b bg-gray-50">
-                <h3 className="font-semibold text-gray-900">
-                  Contribuição das Variáveis (%)
-                </h3>
-              </div>
-              <div className="p-4 overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200 text-sm">
+            <div className="lab-card">
+              <div className="lab-card-header">Contribuição das Variáveis (%)</div>
+              <div className="lab-card-body overflow-x-auto">
+                <table className="min-w-full divide-y divide-[var(--border-light)] text-sm">
                   <thead>
                     <tr>
-                      <th className="px-3 py-2 text-left text-xs font-medium text-gray-500">
-                        Variável
-                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-medium text-[var(--text-tertiary)] uppercase">Variável</th>
                       {result.variable_contributions[0]?.map((_, i) => (
-                        <th
-                          key={i}
-                          className="px-3 py-2 text-left text-xs font-medium text-gray-500"
-                        >
-                          PC{i + 1}
-                        </th>
+                        <th key={i} className="px-3 py-2 text-left text-xs font-medium text-[var(--text-tertiary)] uppercase">PC{i + 1}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-[var(--border-light)]">
                     {result.variable_contributions.map((row, i) => (
-                      <tr key={i} className="hover:bg-gray-50">
-                        <td className="px-3 py-2 font-medium">Var {i + 1}</td>
+                      <tr key={i} className="hover:bg-[var(--bg-hover)]">
+                        <td className="px-3 py-2 font-medium text-[var(--text-primary)]">Var {i + 1}</td>
                         {row.map((val, j) => (
-                          <td
-                            key={j}
-                            className={`px-3 py-2 ${
-                              val > 30 ? 'bg-teal-100 font-semibold' : ''
-                            }`}
-                          >
+                          <td key={j} className={`px-3 py-2 lab-number ${val > 30 ? 'bg-teal-100 dark:bg-teal-900/30 font-semibold' : 'text-[var(--text-secondary)]'}`}>
                             {val}%
                           </td>
                         ))}
@@ -395,19 +367,19 @@ const PCA = () => {
       )}
 
       {/* Info Box */}
-      <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
-        <div className="flex items-start">
-          <Info className="w-5 h-5 text-teal-500 mr-2 mt-0.5" />
+      <div className="lab-alert-info">
+        <div className="flex items-start gap-3">
+          <Info className="w-5 h-5 text-[var(--color-purple)] flex-shrink-0 mt-0.5" />
           <div>
-            <h3 className="font-semibold text-teal-900 mb-2">
+            <h3 className="font-semibold text-[var(--text-primary)] mb-2">
               Sobre a Análise PCA
             </h3>
-            <p className="text-sm text-teal-800 mb-2">
+            <p className="text-sm text-[var(--text-secondary)] mb-2">
               A Análise de Componentes Principais (PCA) é uma técnica de redução de
               dimensionalidade que transforma variáveis correlacionadas em componentes
               não correlacionados.
             </p>
-            <ul className="text-sm text-teal-800 list-disc list-inside">
+            <ul className="text-sm text-[var(--text-secondary)] list-disc list-inside">
               <li>% de variância explicada por cada componente</li>
               <li>Identificação de grupos e clusters</li>
               <li>Detecção de amostras outliers multivariadas</li>
