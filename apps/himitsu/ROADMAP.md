@@ -1,6 +1,6 @@
 # Himitsu - Roadmap de Desenvolvimento
 
-## 📊 Status Atual: v1.5.0
+## 📊 Status Atual: v1.6.0
 
 **Aplicativo Desktop Electron** para análise de amostragem química e controle de qualidade.
 
@@ -248,16 +248,21 @@
 - [ ] Preparação para auditorias
 - [ ] Registro de auditorias internas
 
-### Análises por Tipo de Material
+### Análises por Tipo de Material ✅ (v1.6.0)
 
-#### Matérias-Primas 🔲
-- [ ] Princípios ativos
-  - Teor (%)
-  - Pureza cromatográfica
-  - Impurezas conhecidas/desconhecidas
-- [ ] Excipientes
-  - Identificação (FTIR)
-  - Especificações físico-químicas
+#### Matérias-Primas ✅
+- [x] Cadastro de princípios ativos, excipientes e embalagens
+- [x] Código automático por tipo (PA-, EX-, EM-)
+- [x] Fornecedor e fabricante
+- [x] Lote e número CAS
+- [x] Data de fabricação e validade
+- [x] Quantidade e unidade
+- [x] Condição de armazenamento
+- [x] Especificação/referência
+- [x] Status (quarentena, aprovado, reprovado, liberado)
+- [x] Ações rápidas de aprovação/reprovação
+- [x] Alertas de validade
+- [x] Fluxo de recebimento
 
 #### Material de Embalagem 🔲
 - [ ] Testes físicos
@@ -338,6 +343,7 @@ Com base em estudos sobre controle de qualidade farmacêutico:
 | ✅ | 5S | Baixa | Médio | **Pronto** |
 | ✅ | POPs | Alta | Alto | **Pronto** |
 | ✅ | Controle de Mudanças | Média | Alto | **Pronto** |
+| ✅ | Matérias-Primas | Média | Alto | **Pronto** |
 | 1 | CG (Cromatografia Gasosa) | Média | Médio | 🔲 |
 | 2 | FTIR | Alta | Médio | 🔲 |
 | 3 | AA (Absorção Atômica) | Média | Médio | 🔲 |
@@ -611,6 +617,12 @@ pages/                             pages/
 ---
 
 ## 📝 Changelog
+
+### v1.6.0 (2026-02-22)
+- Add: Matérias-Primas (princípios ativos, excipientes, embalagens)
+- Add: Fluxo de recebimento e aprovação
+- Add: Alertas de validade para materiais
+- Add: Filtros por tipo e status
 
 ### v1.5.0 (2026-02-22)
 - Add: Gestão de Equipamentos (cadastro, calibração, manutenção, IQ/OQ/PQ)

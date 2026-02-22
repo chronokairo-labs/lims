@@ -58,7 +58,7 @@ const Sidebar = () => {
       items: [
         { name: 'Amostras', href: '/input/samples', icon: TestTube },
         { name: 'Reagentes', href: '/input/reagents', icon: Database },
-        // { name: 'Matérias-Primas', href: '/input/materials', icon: Package },
+        { name: 'Matérias-Primas', href: '/input/materials', icon: Package },
       ],
     },
     {
@@ -267,7 +267,7 @@ const Sidebar = () => {
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Sistema Ativo</span>
           </div>
-          <p className="mt-2 opacity-70">v1.5.0 • Electron</p>
+          <p className="mt-2 opacity-70">v1.6.0 • Electron</p>
         </div>
       </div>
     </aside>

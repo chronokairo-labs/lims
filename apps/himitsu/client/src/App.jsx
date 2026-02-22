@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 // 1-Input
 import Samples from './pages/1-input/Samples'
 import Reagents from './pages/1-input/Reagents'
+import Materials from './pages/1-input/Materials'
 
 // 2-Preparation
 import Equipment from './pages/2-preparation/Equipment'
@@ -49,6 +50,7 @@ function App() {
         {/* 1-Input */}
         <Route path="input/samples" element={<Samples />} />
         <Route path="input/reagents" element={<Reagents />} />
+        <Route path="input/materials" element={<Materials />} />
         
         {/* 2-Preparation */}
         <Route path="prep/equipment" element={<Equipment />} />
