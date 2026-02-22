@@ -3,8 +3,8 @@
  * Implementação completa de Dixon, Estatística Descritiva, SVD e PCA
  */
 
-const math = require('mathjs');
-const ss = require('simple-statistics');
+import * as math from 'mathjs';
+import * as ss from 'simple-statistics';
 
 // ============================================================================
 // TABELA DE VALORES CRÍTICOS DO TESTE DE DIXON
@@ -830,7 +830,7 @@ FIM DO RELATÓRIO
 // ============================================================================
 // EXPORTS
 // ============================================================================
-module.exports = {
+export default {
   dixonTest,
   descriptiveStatistics,
   svdConcentration,

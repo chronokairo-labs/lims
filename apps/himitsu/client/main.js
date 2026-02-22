@@ -1,14 +1,18 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
-const path = require('path');
-const fs = require('fs');
-const analysisEngine = require('./electron/analysisEngine');
+import { app, BrowserWindow, ipcMain } from 'electron';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+import analysisEngine from './electron/analysisEngine.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Verificar se estamos em desenvolvimento ou produção
 // Em dev, o electron:dev script usa concurrently com Vite
 // Verificamos se o VITE_DEV_SERVER_URL existe ou se há um dist/index.html
-const isDev = process.env.VITE_DEV_SERVER_URL || 
-              (process.argv.includes('--dev')) ||
-              (!app.isPackaged && !fs.existsSync(path.join(__dirname, 'dist', 'index.html')));
+const isDev = process.env.VITE_DEV_SERVER_URL ||
+  (process.argv.includes('--dev')) ||
+  (!app.isPackaged && !fs.existsSync(path.join(__dirname, 'dist', 'index.html')));
 
 let mainWindow;
 
