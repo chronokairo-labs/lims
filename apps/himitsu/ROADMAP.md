@@ -1,6 +1,6 @@
 # Himitsu - Roadmap de Desenvolvimento
 
-## 📊 Status Atual: v1.8.0
+## 📊 Status Atual: v1.9.0
 
 **Aplicativo Desktop Electron** para análise de amostragem química e controle de qualidade.
 
@@ -259,12 +259,12 @@
 
 ### Módulos Pendentes
 
-#### Registros de Análise 🔲
-- [ ] Formulários eletrônicos
-- [ ] Assinatura eletrônica
-- [ ] Rastreabilidade completa
-- [ ] Anexo de dados brutos
-- [ ] Cálculos automáticos
+#### Registros de Análise ✅ (v1.9.0)
+- [x] Formulários eletrônicos
+- [x] Assinatura eletrônica
+- [x] Rastreabilidade completa
+- [x] Anexo de dados brutos
+- [x] Cálculos automáticos
 
 #### Conformidade Regulatória ✅ (v1.8.0)
 - [x] Checklist BPL (Boas Práticas de Laboratório)
@@ -657,6 +657,15 @@ pages/                             pages/
 - Add: Registro de auditorias (internas, externas, regulatórias)
 - Add: Classificação de achados (crítica, maior, menor, observação)
 - Add: Score de conformidade por checklist
+
+### v1.9.0 (2026-02-22)
+- Add: Registros de Análise (formulários eletrônicos)
+- Add: Templates de análise (MP, PA, Água, Estabilidade, Limpeza)
+- Add: Campos dinâmicos com avaliação automática
+- Add: Assinatura eletrônica (analista + revisor)
+- Add: Dados brutos e cálculos
+- Add: Histórico com busca e filtros
+- Add: Rastreabilidade completa (hash de assinatura)
 
 ### v1.6.0 (2026-02-22)
 - Add: Matérias-Primas (princípios ativos, excipientes, embalagens)

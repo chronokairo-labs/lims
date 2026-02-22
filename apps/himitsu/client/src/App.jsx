@@ -43,6 +43,7 @@ import Compliance from './pages/4-validation/Compliance'
 import Reports from './pages/5-output/Reports'
 import SOPs from './pages/5-output/SOPs'
 import ChangeControl from './pages/5-output/ChangeControl'
+import AnalysisRecords from './pages/5-output/AnalysisRecords'
 
 function App() {
   return (
@@ -90,6 +91,7 @@ function App() {
         <Route path="output/reports" element={<Reports />} />
         <Route path="output/sops" element={<SOPs />} />
         <Route path="output/changes" element={<ChangeControl />} />
+        <Route path="output/records" element={<AnalysisRecords />} />
       </Route>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>

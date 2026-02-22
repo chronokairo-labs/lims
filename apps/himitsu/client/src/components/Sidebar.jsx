@@ -137,6 +137,7 @@ const Sidebar = () => {
       color: 'text-rose-500',
       items: [
         { name: 'Relatórios', href: '/output/reports', icon: FileText },
+        { name: 'Registros de Análise', href: '/output/records', icon: ClipboardCheck },
         { name: 'POPs', href: '/output/sops', icon: BookOpen },
         { name: 'Controle de Mudanças', href: '/output/changes', icon: ClipboardList },
       ],
@@ -272,7 +273,7 @@ const Sidebar = () => {
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Sistema Ativo</span>
           </div>
-          <p className="mt-2 opacity-70">v1.8.0 • Electron</p>
+          <p className="mt-2 opacity-70">v1.9.0 • Electron</p>
         </div>
       </div>
     </aside>
