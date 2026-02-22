@@ -116,6 +116,9 @@ const Sidebar = () => {
       color: 'text-sky-500',
       items: [
         { name: 'Água Purificada', href: '/analysis/water', icon: Droplets },
+        { name: 'Mat. Embalagem', href: '/analysis/packaging', icon: Package },
+        { name: 'Prod. Intermediário', href: '/analysis/intermediate', icon: Layers },
+        { name: 'Prod. Acabado', href: '/analysis/finished', icon: Package },
       ],
     },
     {
@@ -273,7 +276,7 @@ const Sidebar = () => {
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Sistema Ativo</span>
           </div>
-          <p className="mt-2 opacity-70">v1.9.0 • Electron</p>
+          <p className="mt-2 opacity-70">v2.0.0 • Electron</p>
         </div>
       </div>
     </aside>

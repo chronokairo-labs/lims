@@ -1,6 +1,6 @@
 # Himitsu - Roadmap de Desenvolvimento
 
-## 📊 Status Atual: v1.9.0
+## 📊 Status Atual: v2.0.0
 
 **Aplicativo Desktop Electron** para análise de amostragem química e controle de qualidade.
 
@@ -288,20 +288,20 @@
 - [x] Alertas de validade
 - [x] Fluxo de recebimento
 
-#### Material de Embalagem 🔲
-- [ ] Testes físicos
+#### Material de Embalagem ✅ (v2.0.0)
+- [x] Testes físicos
   - Espessura
   - Resistência à tração
-- [ ] Compatibilidade
+- [x] Compatibilidade
 
-#### Produto Intermediário 🔲
-- [ ] Controle em processo
-- [ ] Parâmetros críticos
+#### Produto Intermediário ✅ (v2.0.0)
+- [x] Controle em processo
+- [x] Parâmetros críticos
 
-#### Produto Acabado 🔲
-- [ ] Especificações de liberação
-- [ ] Estudo de estabilidade
-- [ ] Certificado de análise
+#### Produto Acabado ✅ (v2.0.0)
+- [x] Especificações de liberação
+- [x] Estudo de estabilidade
+- [x] Certificado de análise
 
 ---
 
@@ -666,6 +666,18 @@ pages/                             pages/
 - Add: Dados brutos e cálculos
 - Add: Histórico com busca e filtros
 - Add: Rastreabilidade completa (hash de assinatura)
+
+### v2.0.0 (2026-02-22)
+- Add: Material de Embalagem (primária/secundária)
+- Add: Testes físicos (espessura, tração, selagem, TPVA, permeabilidade O₂)
+- Add: Estudos de compatibilidade embalagem-produto (ICH)
+- Add: Produto Intermediário (IPC - controle em processo)
+- Add: Parâmetros críticos por etapa (granulação, compressão, revestimento)
+- Add: Produto Acabado (especificações de liberação)
+- Add: Formas farmacêuticas: comprimido, cápsula, líquido, injetável
+- Add: Estudos de estabilidade (ICH conditions)
+- Add: Geração de Certificado de Análise (COA)
+- **MVP COMPLETO** 🎉
 
 ### v1.6.0 (2026-02-22)
 - Add: Matérias-Primas (princípios ativos, excipientes, embalagens)

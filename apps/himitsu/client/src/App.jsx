@@ -32,6 +32,9 @@ import Titration from './pages/3-analysis/volumetric/Titration'
 
 // 3-Analysis - Quality
 import PurifiedWater from './pages/3-analysis/quality/PurifiedWater'
+import PackagingMaterials from './pages/3-analysis/quality/PackagingMaterials'
+import IntermediateProduct from './pages/3-analysis/quality/IntermediateProduct'
+import FinishedProduct from './pages/3-analysis/quality/FinishedProduct'
 
 // 4-Validation
 import MethodValidation from './pages/4-validation/MethodValidation'
@@ -80,6 +83,9 @@ function App() {
         
         {/* 3-Analysis - Quality */}
         <Route path="analysis/water" element={<PurifiedWater />} />
+        <Route path="analysis/packaging" element={<PackagingMaterials />} />
+        <Route path="analysis/intermediate" element={<IntermediateProduct />} />
+        <Route path="analysis/finished" element={<FinishedProduct />} />
         
         {/* 4-Validation */}
         <Route path="validation/rdc166" element={<MethodValidation />} />
