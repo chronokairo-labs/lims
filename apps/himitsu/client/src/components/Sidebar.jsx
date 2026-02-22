@@ -70,7 +70,7 @@ const Sidebar = () => {
         { name: 'SVD - Concentração', href: '/analysis/svd-concentration', icon: Layers },
         { name: 'SVD - Pureza', href: '/analysis/svd-purity', icon: GitBranch },
         { name: 'PCA', href: '/analysis/pca', icon: Activity },
-        // { name: 'UV/Vis', href: '/analysis/uv-vis', icon: Sun },
+        { name: 'UV/Vis', href: '/analysis/uv-vis', icon: Sun },
         // { name: 'Titulação', href: '/analysis/titration', icon: Droplets },
         // { name: 'HPLC', href: '/analysis/hplc', icon: Activity },
         // { name: 'Água Purificada', href: '/analysis/water', icon: Droplets },

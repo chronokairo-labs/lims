@@ -14,6 +14,9 @@ import SvdConcentration from './pages/3-analysis/statistical/SvdConcentration'
 import SvdPurity from './pages/3-analysis/statistical/SvdPurity'
 import PCA from './pages/3-analysis/statistical/PCA'
 
+// 3-Analysis - Instrumental
+import UVVis from './pages/3-analysis/instrumental/UVVis'
+
 // 5-Output
 import Reports from './pages/5-output/Reports'
 
@@ -33,6 +36,9 @@ function App() {
         <Route path="analysis/svd-concentration" element={<SvdConcentration />} />
         <Route path="analysis/svd-purity" element={<SvdPurity />} />
         <Route path="analysis/pca" element={<PCA />} />
+        
+        {/* 3-Analysis - Instrumental */}
+        <Route path="analysis/uv-vis" element={<UVVis />} />
         
         {/* 5-Output */}
         <Route path="output/reports" element={<Reports />} />
