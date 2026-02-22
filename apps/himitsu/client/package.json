@@ -11,10 +11,10 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "electron": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
-    "electron:build": "npm run build && electron-builder",
-    "electron:build:win": "npm run build && electron-builder --win",
-    "electron:build:mac": "npm run build && electron-builder --mac",
-    "electron:build:linux": "npm run build && electron-builder --linux"
+    "electron:build": "npm run build && node --no-deprecation node_modules/electron-builder/cli.js",
+    "electron:build:win": "npm run build && node --no-deprecation node_modules/electron-builder/cli.js --win",
+    "electron:build:mac": "npm run build && node --no-deprecation node_modules/electron-builder/cli.js --mac",
+    "electron:build:linux": "npm run build && node --no-deprecation node_modules/electron-builder/cli.js --linux"
   },
   "build": {
     "appId": "com.himitsu.chemicalanalysis",
