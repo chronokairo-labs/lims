@@ -311,16 +311,16 @@ Com base em estudos sobre controle de qualidade farmacêutico:
 | Ordem | Módulo | Complexidade | Valor | Status |
 |-------|--------|--------------|-------|--------|
 | ✅ | Dixon, Descritiva, SVD, PCA | Média | Alto | **Pronto** |
-| 1 | UV/Vis (Beer-Lambert) | Baixa | Alto | 🔲 |
-| 2 | Titulação | Baixa | Alto | 🔲 |
-| 3 | Validação RDC 166 | Média | Muito Alto | 🔲 |
-| 4 | Controle de Água | Média | Alto | 🔲 |
-| 5 | HPLC/SST | Média | Alto | 🔲 |
-| 6 | Gestão de Reagentes | Baixa | Médio | 🔲 |
-| 7 | POPs e Registros | Alta | Alto | 🔲 |
-| 8 | OOS/Desvios | Média | Alto | 🔲 |
-| 9 | Equipamentos | Média | Médio | 🔲 |
-| 10 | 5S | Baixa | Médio | 🔲 |
+| ✅ | UV/Vis (Beer-Lambert) | Baixa | Alto | **Pronto** |
+| ✅ | Titulação | Baixa | Alto | **Pronto** |
+| ✅ | HPLC/SST | Média | Alto | **Pronto** |
+| ✅ | Água Purificada | Média | Alto | **Pronto** |
+| ✅ | Validação RDC 166 | Média | Muito Alto | **Pronto** |
+| 1 | OOS/Desvios | Média | Alto | 🔲 |
+| 2 | Gestão de Reagentes | Baixa | Médio | 🔲 |
+| 3 | POPs e Registros | Alta | Alto | 🔲 |
+| 4 | Equipamentos | Média | Médio | 🔲 |
+| 5 | 5S | Baixa | Médio | 🔲 |
 
 ---
 
@@ -591,6 +591,20 @@ pages/                             pages/
 
 ## 📝 Changelog
 
+### v1.3.0 (2026-02-22)
+- Add: Água Purificada (Farmacopeia Brasileira)
+- Add: Validação RDC 166 (Linearidade, Precisão, Exatidão, LD/LQ)
+- Add: Reorganização sidebar por tipo de análise
+- Add: Seção 3.4 Qualidade no menu
+
+### v1.2.0 (2026-02-22)
+- Add: UV/Vis Spectrophotometry (Beer-Lambert)
+- Add: Titulação Volumétrica (4 tipos)
+- Add: HPLC com SST
+- Add: Workflow-based folder structure
+- Refactor: Sidebar com seções expansíveis
+- Fix: Import paths após reorganização
+
 ### v1.1.0 (2026-02-21)
 - Fix: Electron production build (HashRouter)
 - Fix: Dev/Prod mode detection
@@ -604,4 +618,4 @@ pages/                             pages/
 
 ---
 
-*Documento atualizado em: 21/02/2026*
+*Documento atualizado em: 22/02/2026*
