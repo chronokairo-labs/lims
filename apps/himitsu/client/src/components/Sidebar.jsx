@@ -56,8 +56,8 @@ const Sidebar = () => {
       color: 'text-blue-500',
       items: [
         { name: 'Amostras', href: '/input/samples', icon: TestTube },
+        { name: 'Reagentes', href: '/input/reagents', icon: Database },
         // { name: 'Matérias-Primas', href: '/input/materials', icon: Package },
-        // { name: 'Reagentes', href: '/input/reagents', icon: Database },
       ],
     },
     {
@@ -66,8 +66,8 @@ const Sidebar = () => {
       icon: Settings,
       color: 'text-orange-500',
       items: [
-        // { name: 'Equipamentos', href: '/preparation/equipment', icon: Microscope },
-        // { name: '5S', href: '/preparation/5s', icon: ClipboardCheck },
+        { name: 'Equipamentos', href: '/prep/equipment', icon: Microscope },
+        { name: '5S', href: '/prep/5s', icon: ClipboardCheck },
       ],
     },
     {
@@ -266,7 +266,7 @@ const Sidebar = () => {
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Sistema Ativo</span>
           </div>
-          <p className="mt-2 opacity-70">v1.4.0 • Electron</p>
+          <p className="mt-2 opacity-70">v1.5.0 • Electron</p>
         </div>
       </div>
     </aside>

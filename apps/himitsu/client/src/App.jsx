@@ -6,6 +6,11 @@ import Dashboard from './pages/Dashboard'
 
 // 1-Input
 import Samples from './pages/1-input/Samples'
+import Reagents from './pages/1-input/Reagents'
+
+// 2-Preparation
+import Equipment from './pages/2-preparation/Equipment'
+import FiveS from './pages/2-preparation/FiveS'
 
 // 3-Analysis - Statistical
 import Dixon from './pages/3-analysis/statistical/Dixon'
@@ -41,6 +46,11 @@ function App() {
         
         {/* 1-Input */}
         <Route path="input/samples" element={<Samples />} />
+        <Route path="input/reagents" element={<Reagents />} />
+        
+        {/* 2-Preparation */}
+        <Route path="prep/equipment" element={<Equipment />} />
+        <Route path="prep/5s" element={<FiveS />} />
         
         {/* 3-Analysis - Statistical */}
         <Route path="analysis/dixon" element={<Dixon />} />
