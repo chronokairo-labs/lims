@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { analysisService } from '../services/api';
-import { useFormulaPanel } from '../hooks/useFormulaPanel';
+import { analysisService } from '../../../services/api';
+import { useFormulaPanel } from '../../../hooks/useFormulaPanel';
 import {
   BarChart3,
   Play,

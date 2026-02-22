@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { analysisService } from '../services/api';
-import { useFormulaPanel } from '../hooks/useFormulaPanel';
+import { analysisService } from '../../../services/api';
+import { useFormulaPanel } from '../../../hooks/useFormulaPanel';
 import { Layers, Play, AlertTriangle, Info, Beaker, BookOpen } from 'lucide-react';
 
 const SvdConcentration = () => {
