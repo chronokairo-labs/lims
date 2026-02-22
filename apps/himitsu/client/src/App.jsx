@@ -23,6 +23,9 @@ import PCA from './pages/3-analysis/statistical/PCA'
 // 3-Analysis - Instrumental
 import UVVis from './pages/3-analysis/instrumental/UVVis'
 import HPLC from './pages/3-analysis/instrumental/HPLC'
+import GC from './pages/3-analysis/instrumental/GC'
+import FTIR from './pages/3-analysis/instrumental/FTIR'
+import AA from './pages/3-analysis/instrumental/AA'
 
 // 3-Analysis - Volumetric
 import Titration from './pages/3-analysis/volumetric/Titration'
