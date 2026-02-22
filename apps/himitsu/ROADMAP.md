@@ -1,6 +1,6 @@
 # Himitsu - Roadmap de Desenvolvimento
 
-## 📊 Status Atual: v1.6.0
+## 📊 Status Atual: v1.8.0
 
 **Aplicativo Desktop Electron** para análise de amostragem química e controle de qualidade.
 
@@ -78,9 +78,33 @@
 - [x] System Suitability Test (SST)
 - [x] CV% área e tempo de retenção
 
+#### 9. CG - Cromatografia Gasosa ✅ (v1.7.0)
+- [x] Solventes residuais ICH Q3C
+- [x] Limites Classe 1/2/3 (ppm)
+- [x] Área normalizada (%)
+- [x] Parâmetros de método (coluna, gás, temperaturas)
+- [x] Split ratio e volume de injeção
+- [x] Identificação de solventes por tempo de retenção
+
+#### 10. FTIR - Espectroscopia Infravermelho ✅ (v1.7.0)
+- [x] Identificação de grupos funcionais
+- [x] 20+ grupos de referência (OH, NH, C=O, etc.)
+- [x] Comparação de espectros
+- [x] Score de similaridade (%)
+- [x] Faixas de absorção características
+- [x] Intensidade e atribuição de picos
+
+#### 11. AA - Absorção Atômica ✅ (v1.7.0)
+- [x] Curva de calibração (5 pontos)
+- [x] Regressão linear (y = ax + b)
+- [x] Cálculo de LD (3.3 × syx / a)
+- [x] Cálculo de LQ (10 × syx / a)
+- [x] Limites de metais pesados (Pb, Cd, As, Hg, etc.)
+- [x] Concentração de amostras desconhecidas
+
 ### Controle de Qualidade ✅ (v1.3.0)
 
-#### 9. Água Purificada ✅
+#### 12. Água Purificada ✅
 - [x] Condutividade (≤1.3 µS/cm @ 25°C)
 - [x] TOC - Carbono Orgânico Total (≤500 ppb)
 - [x] pH (5.0 - 7.0)
@@ -90,7 +114,7 @@
 - [x] Trending temporal (gráficos)
 - [x] Status por ponto de coleta
 
-#### 10. Validação RDC 166 ✅
+#### 13. Validação RDC 166 ✅
 - [x] **Linearidade** (5+ níveis, r ≥ 0.99)
   - Curva de calibração
   - Coeficiente de correlação (r) e determinação (r²)
@@ -109,18 +133,18 @@
 
 ### Sistema ✅
 
-#### 11. Relatórios ✅
+#### 14. Relatórios ✅
 - Geração de relatório consolidado
 - Exportação em formato texto
 - Metadados (autor, data, versão)
 - Sumário executivo
 
-#### 12. Amostragem Simples ✅
+#### 15. Amostragem Simples ✅
 - Entrada manual de dados
 - Importação CSV
 - Organização por lote
 
-#### 13. Interface ✅
+#### 16. Interface ✅
 - Tema laboratorial (Light/Dark)
 - Sidebar com navegação por workflow
 - Header fixo
@@ -242,11 +266,11 @@
 - [ ] Anexo de dados brutos
 - [ ] Cálculos automáticos
 
-#### Conformidade Regulatória 🔲
-- [ ] Checklist BPL (Boas Práticas de Laboratório)
-- [ ] Checklist BPF (Boas Práticas de Fabricação)
-- [ ] Preparação para auditorias
-- [ ] Registro de auditorias internas
+#### Conformidade Regulatória ✅ (v1.8.0)
+- [x] Checklist BPL (Boas Práticas de Laboratório)
+- [x] Checklist BPF (Boas Práticas de Fabricação)
+- [x] Preparação para auditorias
+- [x] Registro de auditorias internas
 
 ### Análises por Tipo de Material ✅ (v1.6.0)
 
@@ -344,10 +368,10 @@ Com base em estudos sobre controle de qualidade farmacêutico:
 | ✅ | POPs | Alta | Alto | **Pronto** |
 | ✅ | Controle de Mudanças | Média | Alto | **Pronto** |
 | ✅ | Matérias-Primas | Média | Alto | **Pronto** |
-| 1 | CG (Cromatografia Gasosa) | Média | Médio | 🔲 |
-| 2 | FTIR | Alta | Médio | 🔲 |
-| 3 | AA (Absorção Atômica) | Média | Médio | 🔲 |
-| 4 | Conformidade Regulatória (BPL/BPF) | Média | Alto | 🔲 |
+| ✅ | CG (Cromatografia Gasosa) | Média | Médio | **Pronto** |
+| ✅ | FTIR | Alta | Médio | **Pronto** |
+| ✅ | AA (Absorção Atômica) | Média | Médio | **Pronto** |
+| ✅ | Conformidade Regulatória (BPL/BPF) | Média | Alto | **Pronto** |
 
 ---
 
@@ -618,6 +642,22 @@ pages/                             pages/
 
 ## 📝 Changelog
 
+### v1.7.0 (2026-02-22)
+- Add: CG - Cromatografia Gasosa (solventes residuais ICH Q3C)
+- Add: FTIR - Espectroscopia Infravermelho (identificação de grupos funcionais)
+- Add: AA - Absorção Atômica (metais pesados, curva de calibração)
+- Add: Limites ICH Q3C Classe 1/2/3 para solventes
+- Add: 20+ grupos funcionais de referência para FTIR
+- Add: Cálculo de LD/LQ por regressão para AA
+
+### v1.8.0 (2026-02-22)
+- Add: Conformidade Regulatória (BPL/BPF)
+- Add: Checklist BPL - 25 itens (5 categorias)
+- Add: Checklist BPF - 25 itens (5 categorias)
+- Add: Registro de auditorias (internas, externas, regulatórias)
+- Add: Classificação de achados (crítica, maior, menor, observação)
+- Add: Score de conformidade por checklist
+
 ### v1.6.0 (2026-02-22)
 - Add: Matérias-Primas (princípios ativos, excipientes, embalagens)
 - Add: Fluxo de recebimento e aprovação
@@ -666,4 +706,4 @@ pages/                             pages/
 
 ---
 
-*Documento atualizado em: 22/02/2026*
+*Documento atualizado em: 23/02/2026*

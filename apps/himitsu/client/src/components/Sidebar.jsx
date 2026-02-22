@@ -127,6 +127,7 @@ const Sidebar = () => {
         { name: 'RDC 166', href: '/validation/rdc166', icon: FileCheck },
         { name: 'OOS', href: '/validation/oos', icon: AlertTriangle },
         { name: 'Desvios/CAPA', href: '/validation/deviations', icon: AlertTriangle },
+        { name: 'BPL/BPF', href: '/validation/compliance', icon: Shield },
       ],
     },
     {
@@ -271,7 +272,7 @@ const Sidebar = () => {
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Sistema Ativo</span>
           </div>
-          <p className="mt-2 opacity-70">v1.7.0 • Electron</p>
+          <p className="mt-2 opacity-70">v1.8.0 • Electron</p>
         </div>
       </div>
     </aside>
