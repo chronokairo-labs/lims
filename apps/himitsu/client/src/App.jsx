@@ -26,6 +26,8 @@ import PurifiedWater from './pages/3-analysis/quality/PurifiedWater'
 
 // 4-Validation
 import MethodValidation from './pages/4-validation/MethodValidation'
+import OOSInvestigation from './pages/4-validation/OOSInvestigation'
+import Deviations from './pages/4-validation/Deviations'
 
 // 5-Output
 import Reports from './pages/5-output/Reports'
@@ -59,6 +61,8 @@ function App() {
         
         {/* 4-Validation */}
         <Route path="validation/rdc166" element={<MethodValidation />} />
+        <Route path="validation/oos" element={<OOSInvestigation />} />
+        <Route path="validation/deviations" element={<Deviations />} />
         
         {/* 5-Output */}
         <Route path="output/reports" element={<Reports />} />

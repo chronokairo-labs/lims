@@ -1,6 +1,6 @@
 # Himitsu - Roadmap de Desenvolvimento
 
-## 📊 Status Atual: v1.3.0
+## 📊 Status Atual: v1.4.0
 
 **Aplicativo Desktop Electron** para análise de amostragem química e controle de qualidade.
 
@@ -202,30 +202,32 @@
 - [ ] Histórico de alterações
 - [ ] Ações de implementação
 
-### Gestão de Qualidade
+### Gestão de Qualidade ✅ (v1.3.0)
 
-#### Investigação de Desvios 🔲
-- [ ] Registro de não-conformidades
-- [ ] Classificação (crítico, maior, menor)
-- [ ] Análise de causa raiz:
-  - Diagrama de Ishikawa (espinha de peixe)
+#### Investigação de Desvios ✅
+- [x] Registro de não-conformidades
+- [x] Classificação (crítico, maior, menor)
+- [x] Análise de causa raiz:
+  - Diagrama de Ishikawa (6M)
   - 5 Porquês
-- [ ] CAPA (Ações Corretivas e Preventivas)
-- [ ] Prazo e responsável
-- [ ] Verificação de eficácia
+- [x] CAPA (Ações Corretivas e Preventivas)
+- [x] Prazo e responsável
+- [x] Verificação de eficácia
 
-#### OOS - Out of Specification 🔲
-- [ ] **Fase 1: Investigação Laboratorial**
-  - Checklist de erro de laboratório
+#### OOS - Out of Specification ✅
+- [x] **Fase 1: Investigação Laboratorial**
+  - Checklist de erro de laboratório (8 itens)
   - Verificação de cálculos
   - Verificação de equipamento
   - Verificação de reagentes
-- [ ] **Fase 2: Investigação Completa**
+- [x] **Fase 2: Investigação Completa**
   - Revisão do processo
   - Análise de tendência
-  - Decisão sobre o lote
-- [ ] Fluxo de aprovação
-- [ ] Relatório de investigação
+  - Decisão sobre o lote (liberar/reprocessar/rejeitar)
+- [x] CAPA integrado
+- [x] Relatório de investigação
+
+### Módulos Pendentes
 
 #### Conformidade Regulatória 🔲
 - [ ] Checklist BPL (Boas Práticas de Laboratório)
@@ -316,11 +318,12 @@ Com base em estudos sobre controle de qualidade farmacêutico:
 | ✅ | HPLC/SST | Média | Alto | **Pronto** |
 | ✅ | Água Purificada | Média | Alto | **Pronto** |
 | ✅ | Validação RDC 166 | Média | Muito Alto | **Pronto** |
-| 1 | OOS/Desvios | Média | Alto | 🔲 |
-| 2 | Gestão de Reagentes | Baixa | Médio | 🔲 |
-| 3 | POPs e Registros | Alta | Alto | 🔲 |
-| 4 | Equipamentos | Média | Médio | 🔲 |
-| 5 | 5S | Baixa | Médio | 🔲 |
+| ✅ | OOS Investigation | Média | Alto | **Pronto** |
+| ✅ | Desvios/CAPA | Média | Alto | **Pronto** |
+| 1 | Gestão de Reagentes | Baixa | Médio | 🔲 |
+| 2 | POPs e Registros | Alta | Alto | 🔲 |
+| 3 | Equipamentos | Média | Médio | 🔲 |
+| 4 | 5S | Baixa | Médio | 🔲 |
 
 ---
 
@@ -590,6 +593,12 @@ pages/                             pages/
 ---
 
 ## 📝 Changelog
+
+### v1.4.0 (2026-02-22)
+- Add: OOS Investigation (Fase 1 e 2)
+- Add: Desvios e CAPA (Ishikawa 6M, 5 Porquês)
+- Add: Classificação de desvios (crítico, maior, menor)
+- Add: Verificação de eficácia de CAPA
 
 ### v1.3.0 (2026-02-22)
 - Add: Água Purificada (Farmacopeia Brasileira)
