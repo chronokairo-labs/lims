@@ -1,26 +1,41 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
+
+// Dashboard
 import Dashboard from './pages/Dashboard'
-import Samples from './pages/Samples'
-import Dixon from './pages/Dixon'
-import Descriptive from './pages/Descriptive'
-import SvdConcentration from './pages/SvdConcentration'
-import SvdPurity from './pages/SvdPurity'
-import PCA from './pages/PCA'
-import Reports from './pages/Reports'
+
+// 1-Input
+import Samples from './pages/1-input/Samples'
+
+// 3-Analysis - Statistical
+import Dixon from './pages/3-analysis/statistical/Dixon'
+import Descriptive from './pages/3-analysis/statistical/Descriptive'
+import SvdConcentration from './pages/3-analysis/statistical/SvdConcentration'
+import SvdPurity from './pages/3-analysis/statistical/SvdPurity'
+import PCA from './pages/3-analysis/statistical/PCA'
+
+// 5-Output
+import Reports from './pages/5-output/Reports'
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
+        {/* Dashboard */}
         <Route index element={<Dashboard />} />
-        <Route path="samples" element={<Samples />} />
-        <Route path="dixon" element={<Dixon />} />
-        <Route path="descriptive" element={<Descriptive />} />
-        <Route path="svd-concentration" element={<SvdConcentration />} />
-        <Route path="svd-purity" element={<SvdPurity />} />
-        <Route path="pca" element={<PCA />} />
-        <Route path="reports" element={<Reports />} />
+        
+        {/* 1-Input */}
+        <Route path="input/samples" element={<Samples />} />
+        
+        {/* 3-Analysis - Statistical */}
+        <Route path="analysis/dixon" element={<Dixon />} />
+        <Route path="analysis/descriptive" element={<Descriptive />} />
+        <Route path="analysis/svd-concentration" element={<SvdConcentration />} />
+        <Route path="analysis/svd-purity" element={<SvdPurity />} />
+        <Route path="analysis/pca" element={<PCA />} />
+        
+        {/* 5-Output */}
+        <Route path="output/reports" element={<Reports />} />
       </Route>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
