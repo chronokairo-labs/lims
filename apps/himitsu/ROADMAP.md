@@ -1,6 +1,6 @@
 # Himitsu - Roadmap de Desenvolvimento
 
-## 📊 Status Atual: v1.4.0
+## 📊 Status Atual: v1.5.0
 
 **Aplicativo Desktop Electron** para análise de amostragem química e controle de qualidade.
 
@@ -151,56 +151,62 @@
 - [ ] Limite de detecção (LD)
 - [ ] Limite de quantificação (LQ)
 
-### Gestão de Laboratório
+### Gestão de Laboratório ✅ (v1.5.0)
 
-#### Metodologia 5S 🔲
-- [ ] Seiri (Utilização) - Checklist
-- [ ] Seiton (Organização) - Checklist
-- [ ] Seiso (Limpeza) - Checklist
-- [ ] Seiketsu (Padronização) - Checklist
-- [ ] Shitsuke (Disciplina) - Checklist
-- [ ] Score de auditoria
-- [ ] Histórico de auditorias
+#### Metodologia 5S ✅
+- [x] Seiri (Utilização) - Checklist
+- [x] Seiton (Organização) - Checklist
+- [x] Seiso (Limpeza) - Checklist
+- [x] Seiketsu (Padronização) - Checklist
+- [x] Shitsuke (Disciplina) - Checklist
+- [x] Score de auditoria por categoria
+- [x] Histórico de auditorias
+- [x] Score geral (%)
 
-#### Equipamentos Analíticos 🔲
-- [ ] Cadastro de equipamentos
-- [ ] Cronograma de manutenção preventiva
-- [ ] Registro de calibrações
-- [ ] Qualificação de Instalação (IQ)
-- [ ] Qualificação de Operação (OQ)
-- [ ] Qualificação de Performance (PQ)
-- [ ] Alertas de vencimento
+#### Equipamentos Analíticos ✅
+- [x] Cadastro de equipamentos
+- [x] TAG e identificação única
+- [x] Cronograma de manutenção preventiva
+- [x] Registro de calibrações
+- [x] Qualificação IQ/OQ/PQ (datas)
+- [x] Alertas de vencimento de calibração
+- [x] Status (operacional, manutenção, calibração, fora de serviço)
+- [x] Histórico de registros
 
-#### Reagentes Químicos 🔲
-- [ ] Controle de estoque
-- [ ] Registro de lote e validade
-- [ ] Rastreabilidade
-- [ ] FISPQ (Ficha de Segurança)
-- [ ] Reagentes controlados (Exército/PF)
-- [ ] Alertas de validade
+#### Reagentes Químicos ✅
+- [x] Controle de estoque
+- [x] Registro de lote e validade
+- [x] Número CAS
+- [x] Classificação de perigo (Inflamável, Corrosivo, Tóxico, etc.)
+- [x] Rastreabilidade
+- [x] FISPQ (Ficha de Segurança)
+- [x] Reagentes controlados (Exército/PF)
+- [x] Alertas de validade (vencidos e próximos do vencimento)
 
-### Documentação e Processos
+### Documentação e Processos ✅ (v1.5.0)
 
-#### POPs - Procedimentos Operacionais Padrão 🔲
-- [ ] Editor de documentos
-- [ ] Controle de versões
-- [ ] Workflow de aprovação
-- [ ] Assinatura eletrônica
-- [ ] Lista mestra de documentos
+#### POPs - Procedimentos Operacionais Padrão ✅
+- [x] Editor de documentos estruturado
+- [x] Código, título, versão
+- [x] Área e departamento
+- [x] Responsáveis (elaborador, revisor, aprovador)
+- [x] Seções: Objetivo, Escopo, Responsabilidades, Definições, Procedimento, Referências
+- [x] Controle de versões
+- [x] Status (rascunho, revisão, aprovado, obsoleto)
+- [x] Data efetiva e próxima revisão
+- [x] Alertas de revisão vencida
+- [x] Histórico de alterações
 
-#### Registros de Análise 🔲
-- [ ] Formulários eletrônicos
-- [ ] Assinatura eletrônica
-- [ ] Rastreabilidade completa
-- [ ] Anexo de dados brutos
-- [ ] Cálculos automáticos
-
-#### Controle de Mudanças 🔲
-- [ ] Formulário de solicitação
-- [ ] Avaliação de impacto
-- [ ] Workflow de aprovação
-- [ ] Histórico de alterações
-- [ ] Ações de implementação
+#### Controle de Mudanças ✅
+- [x] Formulário de solicitação
+- [x] Código automático (CM-YYYY-NNN)
+- [x] Tipo (processo, documento, equipamento, sistema)
+- [x] Prioridade (baixa, média, alta, crítica)
+- [x] Avaliação de impacto (qualidade, segurança, regulatório, documentação, treinamento, validação)
+- [x] Nível de risco
+- [x] Workflow de status (pendente → análise → aprovado → implementado → encerrado)
+- [x] Aprovadores
+- [x] Histórico de alterações
 
 ### Gestão de Qualidade ✅ (v1.3.0)
 
@@ -228,6 +234,13 @@
 - [x] Relatório de investigação
 
 ### Módulos Pendentes
+
+#### Registros de Análise 🔲
+- [ ] Formulários eletrônicos
+- [ ] Assinatura eletrônica
+- [ ] Rastreabilidade completa
+- [ ] Anexo de dados brutos
+- [ ] Cálculos automáticos
 
 #### Conformidade Regulatória 🔲
 - [ ] Checklist BPL (Boas Práticas de Laboratório)
@@ -320,10 +333,15 @@ Com base em estudos sobre controle de qualidade farmacêutico:
 | ✅ | Validação RDC 166 | Média | Muito Alto | **Pronto** |
 | ✅ | OOS Investigation | Média | Alto | **Pronto** |
 | ✅ | Desvios/CAPA | Média | Alto | **Pronto** |
-| 1 | Gestão de Reagentes | Baixa | Médio | 🔲 |
-| 2 | POPs e Registros | Alta | Alto | 🔲 |
-| 3 | Equipamentos | Média | Médio | 🔲 |
-| 4 | 5S | Baixa | Médio | 🔲 |
+| ✅ | Gestão de Reagentes | Baixa | Médio | **Pronto** |
+| ✅ | Equipamentos | Média | Médio | **Pronto** |
+| ✅ | 5S | Baixa | Médio | **Pronto** |
+| ✅ | POPs | Alta | Alto | **Pronto** |
+| ✅ | Controle de Mudanças | Média | Alto | **Pronto** |
+| 1 | CG (Cromatografia Gasosa) | Média | Médio | 🔲 |
+| 2 | FTIR | Alta | Médio | 🔲 |
+| 3 | AA (Absorção Atômica) | Média | Médio | 🔲 |
+| 4 | Conformidade Regulatória (BPL/BPF) | Média | Alto | 🔲 |
 
 ---
 
@@ -593,6 +611,15 @@ pages/                             pages/
 ---
 
 ## 📝 Changelog
+
+### v1.5.0 (2026-02-22)
+- Add: Gestão de Equipamentos (cadastro, calibração, manutenção, IQ/OQ/PQ)
+- Add: Metodologia 5S (auditoria com 25 itens, score por categoria)
+- Add: Gestão de Reagentes (estoque, validade, CAS, FISPQ, controlados)
+- Add: POPs - Procedimentos Operacionais Padrão
+- Add: Controle de Mudanças (avaliação de impacto, workflow)
+- Add: Seção 2. Preparação no menu
+- Update: Sidebar com novos módulos
 
 ### v1.4.0 (2026-02-22)
 - Add: OOS Investigation (Fase 1 e 2)

@@ -36,6 +36,8 @@ import Deviations from './pages/4-validation/Deviations'
 
 // 5-Output
 import Reports from './pages/5-output/Reports'
+import SOPs from './pages/5-output/SOPs'
+import ChangeControl from './pages/5-output/ChangeControl'
 
 function App() {
   return (
@@ -76,6 +78,8 @@ function App() {
         
         {/* 5-Output */}
         <Route path="output/reports" element={<Reports />} />
+        <Route path="output/sops" element={<SOPs />} />
+        <Route path="output/changes" element={<ChangeControl />} />
       </Route>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>

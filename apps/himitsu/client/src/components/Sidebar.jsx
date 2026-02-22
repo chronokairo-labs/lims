@@ -18,6 +18,7 @@ import {
   Microscope,
   Droplets,
   ClipboardCheck,
+  ClipboardList,
   Package,
   Settings,
   FileCheck,
@@ -131,8 +132,8 @@ const Sidebar = () => {
       color: 'text-rose-500',
       items: [
         { name: 'Relatórios', href: '/output/reports', icon: FileText },
-        // { name: 'POPs', href: '/output/sops', icon: BookOpen },
-        // { name: 'Controle de Mudanças', href: '/output/changes', icon: ClipboardCheck },
+        { name: 'POPs', href: '/output/sops', icon: BookOpen },
+        { name: 'Controle de Mudanças', href: '/output/changes', icon: ClipboardList },
       ],
     },
   ];
