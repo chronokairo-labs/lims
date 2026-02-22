@@ -28,6 +28,9 @@ import {
   Database,
   Shield,
   BookOpen,
+  Flame,
+  Radio,
+  Atom,
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 
@@ -92,8 +95,9 @@ const Sidebar = () => {
       items: [
         { name: 'UV/Vis', href: '/analysis/uv-vis', icon: Sun },
         { name: 'HPLC', href: '/analysis/hplc', icon: Activity },
-        // { name: 'FTIR', href: '/analysis/ftir', icon: Radio },
-        // { name: 'AA', href: '/analysis/aa', icon: Atom },
+        { name: 'CG', href: '/analysis/gc', icon: Flame },
+        { name: 'FTIR', href: '/analysis/ftir', icon: Radio },
+        { name: 'AA', href: '/analysis/aa', icon: Atom },
       ],
     },
     {
@@ -267,7 +271,7 @@ const Sidebar = () => {
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Sistema Ativo</span>
           </div>
-          <p className="mt-2 opacity-70">v1.6.0 • Electron</p>
+          <p className="mt-2 opacity-70">v1.7.0 • Electron</p>
         </div>
       </div>
     </aside>

@@ -69,6 +69,9 @@ function App() {
         {/* 3-Analysis - Instrumental */}
         <Route path="analysis/uv-vis" element={<UVVis />} />
         <Route path="analysis/hplc" element={<HPLC />} />
+        <Route path="analysis/gc" element={<GC />} />
+        <Route path="analysis/ftir" element={<FTIR />} />
+        <Route path="analysis/aa" element={<AA />} />
         
         {/* 3-Analysis - Volumetric */}
         <Route path="analysis/titration" element={<Titration />} />
