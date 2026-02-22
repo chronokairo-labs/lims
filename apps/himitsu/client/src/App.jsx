@@ -16,6 +16,10 @@ import PCA from './pages/3-analysis/statistical/PCA'
 
 // 3-Analysis - Instrumental
 import UVVis from './pages/3-analysis/instrumental/UVVis'
+import HPLC from './pages/3-analysis/instrumental/HPLC'
+
+// 3-Analysis - Volumetric
+import Titration from './pages/3-analysis/volumetric/Titration'
 
 // 5-Output
 import Reports from './pages/5-output/Reports'
@@ -39,6 +43,10 @@ function App() {
         
         {/* 3-Analysis - Instrumental */}
         <Route path="analysis/uv-vis" element={<UVVis />} />
+        <Route path="analysis/hplc" element={<HPLC />} />
+        
+        {/* 3-Analysis - Volumetric */}
+        <Route path="analysis/titration" element={<Titration />} />
         
         {/* 5-Output */}
         <Route path="output/reports" element={<Reports />} />
