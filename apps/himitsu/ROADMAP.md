@@ -1,14 +1,16 @@
 # Himitsu - Roadmap de Desenvolvimento
 
-## 📊 Status Atual: MVP v1.1.0
+## 📊 Status Atual: v1.3.0
 
-**Aplicativo Desktop Electron** para análise de amostragem química.
+**Aplicativo Desktop Electron** para análise de amostragem química e controle de qualidade.
 
 ---
 
-## ✅ Módulos Implementados (MVP)
+## ✅ Módulos Implementados
 
-### 1. Teste de Dixon ✅
+### MVP Original ✅
+
+#### 1. Teste de Dixon ✅
 - Detecção de outliers em séries analíticas
 - Níveis de confiança: 90%, 95%, 99%
 - Tabela de valores críticos (n=3 a n=30)
@@ -16,14 +18,14 @@
 - Remoção automática de outliers
 - Visualização com painel de fórmulas LaTeX
 
-### 2. Estatística Descritiva ✅
+#### 2. Estatística Descritiva ✅
 - **Tendência Central:** Média, Mediana, Moda
 - **Dispersão:** Desvio Padrão, Variância, CV%, Amplitude, IQR, Erro Padrão
 - **Distribuição:** Quartis, Assimetria (Skewness), Curtose
 - **Intervalo de Confiança:** 95%
 - **Interpretação automática:** Simetria, tipo de curtose, variabilidade
 
-### 3. SVD - Concentração ✅
+#### 3. SVD - Concentração ✅
 - Decomposição em Valores Singulares
 - Normalização Z-score
 - Variância explicada por componente
@@ -31,14 +33,14 @@
 - Identificação de componentes importantes
 - Gráfico Scree Plot
 
-### 4. SVD - Pureza ✅
+#### 4. SVD - Pureza ✅
 - Análise de perfis de impurezas
 - Score de anomalia por amostra
 - Detecção de amostras anômalas
 - Ranking de contribuição de impurezas
 - Score de pureza geral (%)
 
-### 5. PCA - Análise de Componentes Principais ✅
+#### 5. PCA - Análise de Componentes Principais ✅
 - Autovalores e Autovetores
 - Critério de Kaiser (eigenvalue > 1)
 - Variância explicada acumulada
@@ -47,96 +49,111 @@
 - Matriz de correlação
 - Biplot interativo
 
-### 6. Relatórios ✅
+### Técnicas Instrumentais ✅ (v1.2.0 - v1.3.0)
+
+#### 6. UV/Vis - Espectrofotometria ✅
+- [x] Lei de Beer-Lambert: A = ε × c × l
+- [x] Curva de calibração com regressão linear
+- [x] Cálculo de concentração desconhecida
+- [x] Fator de diluição
+- [x] Verificação de linearidade (R² ≥ 0.99)
+- [x] Análise de resíduos
+
+#### 7. Titulação Volumétrica ✅
+- [x] Titulação ácido-base
+- [x] Titulação redox
+- [x] Titulação complexométrica (EDTA)
+- [x] Titulação de precipitação
+- [x] Cálculo de concentração: C₁V₁ = C₂V₂
+- [x] Cálculo de teor (%)
+- [x] Fator de correção do titulante
+- [x] Múltiplas replicatas com CV%
+
+#### 8. HPLC - Cromatografia Líquida ✅
+- [x] Tempo de retenção (tR)
+- [x] Área e altura de pico
+- [x] Resolução: Rs = 2(tR₂ - tR₁)/(W₁ + W₂)
+- [x] Fator de cauda (Tailing)
+- [x] Pratos teóricos (N)
+- [x] System Suitability Test (SST)
+- [x] CV% área e tempo de retenção
+
+### Controle de Qualidade ✅ (v1.3.0)
+
+#### 9. Água Purificada ✅
+- [x] Condutividade (≤1.3 µS/cm @ 25°C)
+- [x] TOC - Carbono Orgânico Total (≤500 ppb)
+- [x] pH (5.0 - 7.0)
+- [x] Endotoxinas bacterianas (≤0.25 UE/mL)
+- [x] Contagem microbiana (≤100 UFC/mL)
+- [x] Pontos de coleta configuráveis
+- [x] Trending temporal (gráficos)
+- [x] Status por ponto de coleta
+
+#### 10. Validação RDC 166 ✅
+- [x] **Linearidade** (5+ níveis, r ≥ 0.99)
+  - Curva de calibração
+  - Coeficiente de correlação (r) e determinação (r²)
+  - Equação da reta (y = ax + b)
+  - Análise de resíduos
+- [x] **Precisão** (repetibilidade)
+  - 6 determinações
+  - CV% ≤ critério
+- [x] **Exatidão** (recuperação)
+  - 3 níveis (80%, 100%, 120%)
+  - Recuperação 98-102% para teor
+- [x] **Limite de Detecção (LD)**
+  - LD = 3.3 × σ / S
+- [x] **Limite de Quantificação (LQ)**
+  - LQ = 10 × σ / S
+
+### Sistema ✅
+
+#### 11. Relatórios ✅
 - Geração de relatório consolidado
 - Exportação em formato texto
 - Metadados (autor, data, versão)
 - Sumário executivo
 
-### 7. Amostragem Simples ✅
+#### 12. Amostragem Simples ✅
 - Entrada manual de dados
 - Importação CSV
 - Organização por lote
 
-### 8. Interface ✅
+#### 13. Interface ✅
 - Tema laboratorial (Light/Dark)
-- Sidebar com navegação
+- Sidebar com navegação por workflow
 - Header fixo
 - Painel de fórmulas com KaTeX
 - Cópia de fórmulas LaTeX
 
 ---
 
-## 🚧 Módulos de Controle de Qualidade (A Implementar)
+## 🚧 Módulos Pendentes
 
-### Fase 1: Técnicas Analíticas Instrumentais
+### Técnicas Analíticas (Próximas)
 
-#### 1.1 UV/Vis - Espectrofotometria 🔲
-- [ ] Lei de Beer-Lambert: A = ε × c × l
-- [ ] Cálculo de absorbância e transmitância
-- [ ] Curva de calibração com regressão linear
-- [ ] Cálculo de concentração desconhecida
-- [ ] Fator de diluição
-- [ ] Verificação de linearidade (R² ≥ 0.999)
-
-#### 1.2 Titulação Volumétrica 🔲
-- [ ] Titulação ácido-base
-- [ ] Titulação redox
-- [ ] Titulação complexométrica (EDTA)
-- [ ] Cálculo de concentração: C₁V₁ = C₂V₂
-- [ ] Cálculo de teor (%)
-- [ ] Fator de correção do titulante
-
-#### 1.3 HPLC - Cromatografia Líquida 🔲
-- [ ] Tempo de retenção (tR)
-- [ ] Área e altura de pico
-- [ ] Resolução: Rs = 2(tR₂ - tR₁)/(W₁ + W₂)
-- [ ] Fator de cauda (Tailing)
-- [ ] Pratos teóricos (N)
-- [ ] System Suitability Test (SST)
-- [ ] Pureza cromatográfica (%)
-
-#### 1.4 CG - Cromatografia Gasosa 🔲
+#### CG - Cromatografia Gasosa 🔲
 - [ ] Análise de compostos voláteis
 - [ ] Identificação por tempo de retenção
 - [ ] Área normalizada (%)
 - [ ] Limite de solvente residual
 
-#### 1.5 FTIR - Espectroscopia IR 🔲
+#### FTIR - Espectroscopia IR 🔲
 - [ ] Upload de espectros
 - [ ] Identificação de grupos funcionais
 - [ ] Comparação de espectros (correlação)
 - [ ] Biblioteca de referência
 
-#### 1.6 AA - Absorção Atômica 🔲
+#### AA - Absorção Atômica 🔲
 - [ ] Quantificação de metais pesados
 - [ ] Curva de calibração
 - [ ] Limite de detecção (LD)
 - [ ] Limite de quantificação (LQ)
 
----
+### Gestão de Laboratório
 
-### Fase 2: Controle de Água Purificada
-
-#### 2.1 Parâmetros Farmacopeia Brasileira 🔲
-- [ ] Condutividade (≤1.3 µS/cm a 25°C)
-- [ ] TOC - Carbono Orgânico Total (≤500 ppb)
-- [ ] pH (5.0 - 7.0)
-- [ ] Endotoxinas bacterianas
-- [ ] Contagem microbiana
-
-#### 2.2 Monitoramento 🔲
-- [ ] Registro de pontos de coleta
-- [ ] Trending temporal
-- [ ] Alertas de especificação
-- [ ] Gráficos de controle (Shewhart)
-- [ ] Capacidade do processo (Cp, Cpk)
-
----
-
-### Fase 3: Gestão de Laboratório
-
-#### 3.1 Metodologia 5S 🔲
+#### Metodologia 5S 🔲
 - [ ] Seiri (Utilização) - Checklist
 - [ ] Seiton (Organização) - Checklist
 - [ ] Seiso (Limpeza) - Checklist
@@ -145,7 +162,7 @@
 - [ ] Score de auditoria
 - [ ] Histórico de auditorias
 
-#### 3.2 Equipamentos Analíticos 🔲
+#### Equipamentos Analíticos 🔲
 - [ ] Cadastro de equipamentos
 - [ ] Cronograma de manutenção preventiva
 - [ ] Registro de calibrações
@@ -154,7 +171,7 @@
 - [ ] Qualificação de Performance (PQ)
 - [ ] Alertas de vencimento
 
-#### 3.3 Reagentes Químicos 🔲
+#### Reagentes Químicos 🔲
 - [ ] Controle de estoque
 - [ ] Registro de lote e validade
 - [ ] Rastreabilidade
@@ -162,74 +179,32 @@
 - [ ] Reagentes controlados (Exército/PF)
 - [ ] Alertas de validade
 
----
+### Documentação e Processos
 
-### Fase 4: Documentação e Processos
-
-#### 4.1 POPs - Procedimentos Operacionais Padrão 🔲
+#### POPs - Procedimentos Operacionais Padrão 🔲
 - [ ] Editor de documentos
 - [ ] Controle de versões
 - [ ] Workflow de aprovação
 - [ ] Assinatura eletrônica
 - [ ] Lista mestra de documentos
 
-#### 4.2 Registros de Análise 🔲
+#### Registros de Análise 🔲
 - [ ] Formulários eletrônicos
 - [ ] Assinatura eletrônica
 - [ ] Rastreabilidade completa
 - [ ] Anexo de dados brutos
 - [ ] Cálculos automáticos
 
-#### 4.3 Controle de Mudanças 🔲
+#### Controle de Mudanças 🔲
 - [ ] Formulário de solicitação
 - [ ] Avaliação de impacto
 - [ ] Workflow de aprovação
 - [ ] Histórico de alterações
 - [ ] Ações de implementação
 
----
+### Gestão de Qualidade
 
-### Fase 5: Validação de Métodos (RDC 166 ANVISA)
-
-#### 5.1 Parâmetros de Validação 🔲
-- [ ] **Seletividade/Especificidade**
-  - Análise de interferentes
-  - Placebo, degradação forçada
-- [ ] **Linearidade**
-  - Curva de calibração (5+ níveis)
-  - Coeficiente de correlação (r ≥ 0.99)
-  - Equação da reta (y = ax + b)
-  - Análise de resíduos
-- [ ] **Faixa de Trabalho**
-  - Concentração mínima e máxima
-- [ ] **Precisão**
-  - Repetibilidade (mesmo dia, mesmo analista)
-  - Precisão intermediária (dias diferentes)
-  - Reprodutibilidade (laboratórios diferentes)
-  - CV% ≤ critério
-- [ ] **Exatidão**
-  - Recuperação (%)
-  - 80-120% para impurezas
-  - 98-102% para teor
-- [ ] **Robustez**
-  - Variação de parâmetros
-  - Design de experimentos (DoE)
-- [ ] **Limite de Detecção (LD)**
-  - LD = 3.3 × σ / S
-- [ ] **Limite de Quantificação (LQ)**
-  - LQ = 10 × σ / S
-
-#### 5.2 Relatórios de Validação 🔲
-- [ ] Protocolo de validação
-- [ ] Relatório automático
-- [ ] Critérios ANVISA/FDA/ICH Q2(R1)
-- [ ] Conclusão de conformidade
-
----
-
-### Fase 6: Gestão de Qualidade
-
-#### 6.1 Investigação de Desvios 🔲
+#### Investigação de Desvios 🔲
 - [ ] Registro de não-conformidades
 - [ ] Classificação (crítico, maior, menor)
 - [ ] Análise de causa raiz:
@@ -239,7 +214,7 @@
 - [ ] Prazo e responsável
 - [ ] Verificação de eficácia
 
-#### 6.2 OOS - Out of Specification 🔲
+#### OOS - Out of Specification 🔲
 - [ ] **Fase 1: Investigação Laboratorial**
   - Checklist de erro de laboratório
   - Verificação de cálculos
@@ -252,17 +227,15 @@
 - [ ] Fluxo de aprovação
 - [ ] Relatório de investigação
 
-#### 6.3 Conformidade Regulatória 🔲
+#### Conformidade Regulatória 🔲
 - [ ] Checklist BPL (Boas Práticas de Laboratório)
 - [ ] Checklist BPF (Boas Práticas de Fabricação)
 - [ ] Preparação para auditorias
 - [ ] Registro de auditorias internas
 
----
+### Análises por Tipo de Material
 
-### Fase 7: Análises por Tipo de Material
-
-#### 7.1 Matérias-Primas 🔲
+#### Matérias-Primas 🔲
 - [ ] Princípios ativos
   - Teor (%)
   - Pureza cromatográfica
@@ -271,27 +244,26 @@
   - Identificação (FTIR)
   - Especificações físico-químicas
 
-#### 7.2 Material de Embalagem 🔲
+#### Material de Embalagem 🔲
 - [ ] Testes físicos
   - Espessura
   - Resistência à tração
 - [ ] Compatibilidade
 
-#### 7.3 Produto Intermediário 🔲
+#### Produto Intermediário 🔲
 - [ ] Controle em processo
 - [ ] Parâmetros críticos
 
-#### 7.4 Produto Acabado 🔲
+#### Produto Acabado 🔲
 - [ ] Especificações de liberação
 - [ ] Estudo de estabilidade
 - [ ] Certificado de análise
 
-#### 8. Implementar Solucoes pras falhas dos softwares atuais 🔲
-Com base em estudos sobre controle de qualidade farmacêutico, os softwares usados atualmente apresentam algumas **falhas recorrentes** e há **soluções potenciais** que ainda não estão plenamente implementadas:
-
 ---
 
-### Principais falhas dos softwares de controle de qualidade
+## 🔮 Melhorias Futuras
+
+Com base em estudos sobre controle de qualidade farmacêutico:
 - **Integração limitada**  
   Muitos sistemas não se comunicam bem entre si (ERP, LIMS, equipamentos analíticos), gerando retrabalho e inconsistências.  [SciELO - Brasil](https://www.scielo.br/j/cadsc/a/zdJBkFCB9tKdFSg897P4Bvb/?format=html)  
 

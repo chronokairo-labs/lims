@@ -21,6 +21,12 @@ import HPLC from './pages/3-analysis/instrumental/HPLC'
 // 3-Analysis - Volumetric
 import Titration from './pages/3-analysis/volumetric/Titration'
 
+// 3-Analysis - Quality
+import PurifiedWater from './pages/3-analysis/quality/PurifiedWater'
+
+// 4-Validation
+import MethodValidation from './pages/4-validation/MethodValidation'
+
 // 5-Output
 import Reports from './pages/5-output/Reports'
 
@@ -47,6 +53,12 @@ function App() {
         
         {/* 3-Analysis - Volumetric */}
         <Route path="analysis/titration" element={<Titration />} />
+        
+        {/* 3-Analysis - Quality */}
+        <Route path="analysis/water" element={<PurifiedWater />} />
+        
+        {/* 4-Validation */}
+        <Route path="validation/rdc166" element={<MethodValidation />} />
         
         {/* 5-Output */}
         <Route path="output/reports" element={<Reports />} />
