@@ -1,0 +1,14 @@
+{
+  "name": "himitsu-chemical-analysis",
+  "version": "1.0.0",
+  "description": "Sistema de Análise de Amostragem Química - MVP",
+  "main": "index.js",
+  "scripts": {
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "install-client": "cd client && npm install"
+  },
+  "keywords": ["chemical", "analysis", "statistics", "react", "R", "plumber"],
+  "author": "Luan Nery",
+  "license": "MIT"
+}
