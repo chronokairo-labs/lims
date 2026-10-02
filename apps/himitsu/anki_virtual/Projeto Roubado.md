@@ -1,0 +1,1 @@
+IA + Geração de conteudo para flash cards num app similar ao Anki
