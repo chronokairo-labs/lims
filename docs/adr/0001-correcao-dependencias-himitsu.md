@@ -50,12 +50,30 @@ No `apps/himitsu/client/package.json`:
      (mudança de quebra).
    - `sprintf-js` (moderate, GHSA-hp3w-g68c-fv3c) — todas as versões são
      vulneráveis; usado apenas por `electron-builder` em tempo de build.
+4. **Lockfiles pnpm obsoletos removidos** (`apps/himitsu/pnpm-lock.yaml`
+   e `apps/himitsu/client/pnpm-lock.yaml`): sem atualização desde
+   2026-02-21, sem qualquer referência a pnpm em scripts ou READMEs, e
+   desalinhados dos manifestos atuais — o projeto usa npm
+   (`package-lock.json` mantido). Os 98 alertas Dependabot associados
+   eram falsos positivos de árvore abandonada.
+5. **Sub-projeto `anki_virtual/ankivirtual`** (segunda rodada da
+   revisão):
+   - `requirements.txt`: `python-multipart` 0.0.6 → **0.0.20**
+     (GHSA-fjxv-7rqg-78g4, GHSA-92qg-gj3f-9q8f e afins — parsing de
+     multipart no FastAPI).
+   - `frontend/package.json`: `vite` ^4.1.0 → **^6.4.4** e
+     `@vitejs/plugin-react` ^3.1.0 → **^4.7.0** (mesmos advisories de
+     dev server corrigidos no client); `react-router-dom` ^6.8.1 →
+     **^7.18.4**. Audit do frontend: 0 vulnerabilidades; build validado.
+     O frontend não mantém lockfile commitado — apenas os ranges do
+     manifesto foram elevados.
 
 ## Consequências
 
-- **Positivas:** 23 → 13 achados de audit, sendo os 13 restantes
-  exclusivamente dos dois riscos aceitos (dev-only, sem correção
-  upstream). Build de produção (`vite build`) validado após os bumps.
+- **Positivas:** 23 → 13 achados de audit no client, sendo os 13
+  restantes exclusivamente dos dois riscos aceitos (dev-only, sem
+  correção upstream). Build de produção (`vite build`) validado após os
+  bumps. Sub-projeto anki_virtual com audit limpo e build validado.
 - **Negativas:** overrides exigem atenção na revisão semanal; a
   migração para Tailwind 4 eliminará o risco do `braces`.
 - **Validação:** `npm run build` concluído com sucesso (vite 6.4.4,
