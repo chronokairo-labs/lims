@@ -1,0 +1,62 @@
+# ADR 0001 — Correção de dependências vulneráveis (himitsu)
+
+- **Status:** Aceito
+- **Data:** 2026-02-14
+- **Contexto:** Revisão de segurança semanal (alertas Dependabot + npm audit)
+
+## Contexto
+
+O `npm audit` de `apps/himitsu/client` reportou 23 vulnerabilidades
+(2 low, 13 moderate, 8 high) e o Dependabot ~100 alertas para `shell-quote`
+1.8.3. Achados principais:
+
+1. `shell-quote` 1.8.3 — múltiplas CVEs de injeção de comando (corrigidas
+   a partir de 1.8.4); transitivo de ferramentas de build/dev.
+2. `katex` 0.11.0–0.18.1 — **GHSA-238p-pmpm-9mq7** (prototype pollution
+   bypass), tanto na instância direta quanto na aninhada sob
+   `react-katex` (que declara `katex` como dependência regular).
+3. `electron` ≤41.10.5 — advisories de sandbox escape; corrigido em
+   41.10.6+.
+4. `react-router-dom` 6.0.0–7.17.0 — advisory de DoS/URL parsing;
+   corrigido em 7.18.1+.
+5. `vite` ≤6.4.2 — três advisories de dev server (path traversal em
+   `.map`, bypass de `server.fs.deny` no Windows, NTLMv2 via
+   `launch-editor`); corrigidas em 6.4.3+.
+6. `brace-expansion` ≤1.1.20 (instância 1.x sob `minimatch@3`),
+   `postcss-selector-parser` <7.1.6 e `esbuild` <0.25.12 — transitivos
+   de dev/build.
+
+## Decisão
+
+No `apps/himitsu/client/package.json`:
+
+1. **Overrides npm** (aplicam-se a toda a árvore transitiva):
+   - `"shell-quote": "^1.8.4"` (também no `apps/himitsu/package.json`);
+   - `"minimatch@3": { "brace-expansion": "^1.1.21" }` — override
+     *aninhado por pai e versão*, para não rebaixar as instâncias 2.x/5.x
+     (seguras) usadas por `@electron/universal` e `app-builder-lib`;
+   - `"react-katex": { "katex": "^0.19.0" }` — força a instância aninhada
+     (o bump direto não a alcança);
+   - `"postcss-selector-parser": "^7.1.6"`;
+   - `"esbuild": "^0.25.12"` (o advisory afeta apenas o dev server).
+2. **Bumps diretos:** `katex` → `^0.19.0`, `electron` → `^41.10.7`,
+   `react-router-dom` → `^7.18.4` (v7 mantém compatibilidade com as APIs
+   v6 usadas no app e com React 18), `vite` → `^6.4.4` (o
+   `@vitejs/plugin-react` 4.7.0 declara suporte a vite ^6).
+3. **Riscos aceitos (sem correção existente em nenhuma versão):**
+   - `braces` (high, GHSA-vfj7-8cjw-p6xm) — todas as versões são
+     vulneráveis; usado apenas pelo `chokidar` 3 (watcher do Tailwind 3)
+     em desenvolvimento. A correção oficial exigiria `tailwindcss@4`
+     (mudança de quebra).
+   - `sprintf-js` (moderate, GHSA-hp3w-g68c-fv3c) — todas as versões são
+     vulneráveis; usado apenas por `electron-builder` em tempo de build.
+
+## Consequências
+
+- **Positivas:** 23 → 13 achados de audit, sendo os 13 restantes
+  exclusivamente dos dois riscos aceitos (dev-only, sem correção
+  upstream). Build de produção (`vite build`) validado após os bumps.
+- **Negativas:** overrides exigem atenção na revisão semanal; a
+  migração para Tailwind 4 eliminará o risco do `braces`.
+- **Validação:** `npm run build` concluído com sucesso (vite 6.4.4,
+  esbuild 0.25.12, react-router-dom 7, katex 0.19).

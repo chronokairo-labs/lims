@@ -10,5 +10,8 @@
   },
   "keywords": ["chemical", "analysis", "statistics", "react", "R", "plumber"],
   "author": "Luan Nery",
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "shell-quote": "^1.8.4"
+  }
 }
