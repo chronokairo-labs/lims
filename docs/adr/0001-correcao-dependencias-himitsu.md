@@ -58,9 +58,13 @@ No `apps/himitsu/client/package.json`:
    eram falsos positivos de árvore abandonada.
 5. **Sub-projeto `anki_virtual/ankivirtual`** (segunda rodada da
    revisão):
-   - `requirements.txt`: `python-multipart` 0.0.6 → **0.0.20**
+   - `requirements.txt`: `python-multipart` 0.0.6 → **0.0.32**
      (GHSA-fjxv-7rqg-78g4, GHSA-92qg-gj3f-9q8f e afins — parsing de
-     multipart no FastAPI).
+     multipart no FastAPI; bump adicional de 0.0.20 para 0.0.32 porque
+     advisories posteriores — GHSA-5rvq-cxj2-64vf, GHSA-v9pg-7xvm-68hf,
+     GHSA-6jv3-5f52-599m, GHSA-vffw-93wf-4j4q, GHSA-pp6c-gr5w-3c5g,
+     GHSA-mj87-hwqh-73pj, GHSA-wp53-j4wj-2cfg — exigem ≥ 0.0.22/0.0.26/
+     0.0.27/0.0.30/0.0.31).
    - `frontend/package.json`: `vite` ^4.1.0 → **^6.4.4** e
      `@vitejs/plugin-react` ^3.1.0 → **^4.7.0** (mesmos advisories de
      dev server corrigidos no client); `react-router-dom` ^6.8.1 →
