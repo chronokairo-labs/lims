@@ -1,8 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
 /* ============================================================================
    HIMITSU - LABORATORY DESIGN SYSTEM
@@ -146,7 +145,7 @@ code, pre, .font-mono {
   }
   
   .lab-btn-primary {
-    @apply lab-btn text-white;
+    @apply inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 text-white;
     background-color: var(--color-purple);
   }
   
@@ -165,7 +164,7 @@ code, pre, .font-mono {
 
   /* Button - Secondary */
   .lab-btn-secondary {
-    @apply lab-btn;
+    @apply inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
     background-color: var(--bg-tertiary);
     color: var(--text-primary);
     border: 1px solid var(--border-medium);
@@ -178,7 +177,7 @@ code, pre, .font-mono {
 
   /* Button - Gold Accent */
   .lab-btn-accent {
-    @apply lab-btn;
+    @apply inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
     background-color: var(--color-gold);
     color: #2B2B2B;
   }
@@ -208,13 +207,19 @@ code, pre, .font-mono {
 
   /* Textarea */
   .lab-textarea {
-    @apply lab-input resize-none font-mono text-sm;
+    @apply w-full px-4 py-2.5 text-sm rounded-md border transition-all duration-200 resize-none font-mono;
+    background-color: var(--bg-input);
+    border-color: var(--border-light);
+    color: var(--text-primary);
     line-height: 1.6;
   }
 
   /* Select */
   .lab-select {
-    @apply lab-input cursor-pointer appearance-none bg-no-repeat;
+    @apply w-full px-4 py-2.5 text-sm rounded-md border transition-all duration-200 cursor-pointer appearance-none bg-no-repeat;
+    background-color: var(--bg-input);
+    border-color: var(--border-light);
+    color: var(--text-primary);
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
     background-position: right 0.5rem center;
     background-size: 1.5em 1.5em;
@@ -245,19 +250,19 @@ code, pre, .font-mono {
   }
   
   .lab-badge-purple {
-    @apply lab-badge;
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
     background-color: var(--bg-active);
     color: var(--color-purple);
   }
   
   .lab-badge-gold {
-    @apply lab-badge;
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
     background-color: rgba(194, 168, 93, 0.15);
     color: var(--color-gold);
   }
   
   .lab-badge-success {
-    @apply lab-badge bg-green-100 text-green-800;
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800;
   }
   
   .dark .lab-badge-success {
@@ -265,7 +270,7 @@ code, pre, .font-mono {
   }
   
   .lab-badge-warning {
-    @apply lab-badge bg-yellow-100 text-yellow-800;
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800;
   }
   
   .dark .lab-badge-warning {
@@ -273,7 +278,7 @@ code, pre, .font-mono {
   }
   
   .lab-badge-error {
-    @apply lab-badge bg-red-100 text-red-800;
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800;
   }
   
   .dark .lab-badge-error {
@@ -286,7 +291,7 @@ code, pre, .font-mono {
   }
   
   .lab-alert-info {
-    @apply lab-alert;
+    @apply rounded-lg p-4 border;
     background-color: rgba(75, 46, 131, 0.05);
     border-color: rgba(75, 46, 131, 0.2);
     color: var(--text-primary);
@@ -298,7 +303,7 @@ code, pre, .font-mono {
   }
   
   .lab-alert-success {
-    @apply lab-alert bg-green-50 border-green-200 text-green-800;
+    @apply rounded-lg p-4 border bg-green-50 border-green-200 text-green-800;
   }
   
   .dark .lab-alert-success {
@@ -306,7 +311,7 @@ code, pre, .font-mono {
   }
   
   .lab-alert-warning {
-    @apply lab-alert bg-yellow-50 border-yellow-200 text-yellow-800;
+    @apply rounded-lg p-4 border bg-yellow-50 border-yellow-200 text-yellow-800;
   }
   
   .dark .lab-alert-warning {
@@ -314,7 +319,7 @@ code, pre, .font-mono {
   }
   
   .lab-alert-error {
-    @apply lab-alert bg-red-50 border-red-200 text-red-800;
+    @apply rounded-lg p-4 border bg-red-50 border-red-200 text-red-800;
   }
   
   .dark .lab-alert-error {
@@ -376,7 +381,7 @@ code, pre, .font-mono {
   }
   
   .lab-divider-gold {
-    @apply lab-divider;
+    @apply border-t my-4;
     border-color: var(--color-gold);
     opacity: 0.3;
   }
