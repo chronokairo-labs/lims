@@ -38,7 +38,7 @@ library(plumber)
 
 # Configurações
 PORT <- as.integer(Sys.getenv("PORT", "5000"))
-HOST <- Sys.getenv("HOST", "0.0.0.0")
+HOST <- Sys.getenv("HOST", "127.0.0.1")
 
 # Caminho para a API
 api_path <- file.path(getwd(), "plumber_api.R")

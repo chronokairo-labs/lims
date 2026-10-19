@@ -19,9 +19,18 @@ source("analysis_functions.R")
 
 #* @filter cors
 cors <- function(req, res) {
-  res$setHeader("Access-Control-Allow-Origin", "*")
-  res$setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-  res$setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization")
+  # Allowlist de origens via ambiente (separadas por vírgula); padrão local.
+  allowed_origins <- strsplit(
+    Sys.getenv("ANKI_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"),
+    ","
+  )[[1]]
+  origin <- req$HTTP_ORIGIN
+  if (!is.null(origin) && origin %in% allowed_origins) {
+    res$setHeader("Access-Control-Allow-Origin", origin)
+    res$setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+    res$setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization")
+    res$setHeader("Vary", "Origin")
+  }
   
   if (req$REQUEST_METHOD == "OPTIONS") {
     res$status <- 200
