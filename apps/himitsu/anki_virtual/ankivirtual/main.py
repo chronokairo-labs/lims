@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from database import engine, Base
@@ -11,10 +13,16 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Allowlist de origens CORS via ambiente (separadas por vírgula).
+# Padrão restrito às origens de desenvolvimento local; "*" desativa credentials.
+_allowed_origins_raw = os.getenv("ANKI_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+allowed_origins = [origin.strip() for origin in _allowed_origins_raw.split(",") if origin.strip()]
+allow_credentials = "*" not in allowed_origins
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=allowed_origins,
+    allow_credentials=allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -29,4 +37,5 @@ async def root():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # Bind restrito a loopback por padrão; use HOST/PORT para expor em rede.
+    uvicorn.run(app, host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "8000")), reload=False)
