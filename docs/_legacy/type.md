@@ -1,0 +1,1 @@
+LIMS (Laboratory Information Management System) para química otimizam a gestão de dados, inventário de reagentes, rastreabilidade de amostras e conformidade (ISO 17025) em laboratórios, substituindo planilhas manuais.

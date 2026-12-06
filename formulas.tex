@@ -1,0 +1,56 @@
+% Fórmulas utilizadas no servidor Himitsu
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage[utf8]{inputenc}
+\title{Fórmulas do Servidor Himitsu}
+\author{Gerado automaticamente}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Teste de Dixon}
+\begin{align*}
+Q_{\min} &= \frac{x_{(2)}-x_{(1)}}{x_{(n)}-x_{(1)}} \\
+Q_{\max} &= \frac{x_{(n)}-x_{(n-1)}}{x_{(n)}-x_{(1)}}
+\end{align*}
+(onde $x_{(1)}\leq\cdots\leq x_{(n)}$ são as observações ordenadas)
+
+\section*{Estatísticas Descritivas}
+\paragraph{Tendência Central}
+\begin{align*}
+\bar{x} &= \frac{1}{n} \sum_{i=1}^{n} x_i \\
+\text{mediana} &= x_{(\lceil n/2 \rceil)} \\
+\text{moda} &= \text{valor mais frequente (se houver)}
+\end{align*}
+
+\paragraph{Dispersão}
+\begin{align*}
+s &= \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^{2}} \\
+\sigma^{2} &= s^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^{2} \\
+CV &= \frac{s}{\bar{x}}\times100\% \\
+R &= x_{(n)}-x_{(1)} \\
+IQR &= Q_{3}-Q_{1}
+\end{align*}
+
+\paragraph{Assimetria e Curtose}
+\begin{align*}
+\text{assimetria} &= \frac{\displaystyle\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^{3}}{s^{3}} \\
+\text{curtose} &= \frac{\displaystyle\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^{4}}{s^{4}}-3
+\end{align*}
+
+\paragraph{Erro Padrão e Intervalo de Confiança}
+\begin{align*}
+SE &= \frac{s}{\sqrt{n}} \\
+CI_{95\%} &= \bar{x} \pm 1.96\,SE
+\end{align*}
+
+\section*{Decomposição em Valores Singulares (SVD)}
+\paragraph{Valores singulares e variância explicada}
+\begin{align*}
+\text{varância explicada do componente }i &= \frac{\sigma_i^{2}}{\sum_{j}\sigma_j^{2}} \\
+\text{variância acumulada }k &= \sum_{i=1}^{k} \frac{\sigma_i^{2}}{\sum_{j}\sigma_j^{2}}
+\end{align*}
+(onde $\sigma_i$ são os valores singulares obtidos da decomposição $X=U\Sigma V^{T}$.)
+
+\end{document}
